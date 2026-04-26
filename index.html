@@ -27,10 +27,11 @@
   header {
     background: var(--ink);
     color: white;
-    padding: 32px 40px 28px;
+    padding: 20px 40px;
     position: sticky; top: 0; z-index: 100;
     display: flex; align-items: center; gap: 24px;
     flex-wrap: wrap;
+    border-bottom: 2px solid var(--accent);
   }
   header h1 {
     font-family: 'Playfair Display', serif;
@@ -55,7 +56,7 @@
     border-bottom: 2px solid var(--soft);
     display: flex; gap: 0;
     overflow-x: auto;
-    position: sticky; top: 80px; z-index: 90;
+    position: sticky; top: 64px; z-index: 90;
     box-shadow: 0 2px 12px rgba(0,0,0,0.05);
   }
   nav.tabs button {
@@ -86,11 +87,11 @@
     font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
     cursor: pointer; transition: all .2s; font-weight: 500;
   }
-  .fc-filter.active-bio { background: var(--bio-light); border-color: var(--bio); color: var(--bio); }
-  .fc-filter.active-cog { background: var(--cog-light); border-color: var(--cog); color: var(--cog); }
-  .fc-filter.active-lea { background: var(--lea-light); border-color: var(--lea); color: var(--lea); }
-  .fc-filter.active-soc { background: var(--soc-light); border-color: var(--soc); color: var(--soc); }
-  .fc-filter.active-all { background: var(--ink); border-color: var(--ink); color: white; }
+  .fc-filter.active-bio, .fc-filter.active-bio-assumptions { background: var(--bio-light); border-color: var(--bio); color: var(--bio); }
+  .fc-filter.active-cog, .fc-filter.active-cog-assumptions { background: var(--cog-light); border-color: var(--cog); color: var(--cog); }
+  .fc-filter.active-lea, .fc-filter.active-lea-assumptions { background: var(--lea-light); border-color: var(--lea); color: var(--lea); }
+  .fc-filter.active-soc, .fc-filter.active-soc-assumptions { background: var(--soc-light); border-color: var(--soc); color: var(--soc); }
+  .fc-filter.active-all, .fc-filter.active-all-assumptions { background: var(--ink); border-color: var(--ink); color: white; }
 
   .fc-count { margin-left: auto; font-size: 0.85rem; color: var(--grey); font-family: 'DM Mono', monospace; }
 
@@ -100,7 +101,7 @@
     margin-bottom: 32px;
   }
   .flashcard {
-    width: 100%; max-width: 700px; height: 400px;
+    width: 100%; max-width: 700px; min-height: 450px;
     position: relative; cursor: pointer;
     transform-style: preserve-3d;
     transition: transform 0.55s cubic-bezier(.4,0,.2,1);
@@ -114,7 +115,7 @@
     display: flex; flex-direction: column;
     justify-content: flex-start;
     overflow-y: auto;
-    padding: 36px;
+    padding: 36px 36px 50px;
     box-shadow: var(--shadow);
     text-align: left;
   }
@@ -157,12 +158,26 @@
   }
   
   .fc-answer {
-    font-size: 0.9rem; line-height: 1.7; opacity: 0.95;
+    font-size: 0.9rem; line-height: 1.6; opacity: 0.95;
   }
+  
+  /* CRITICAL: Proper bullet/number list styles for flashcard answers */
+  .fc-answer ol, .fc-answer ul {
+    padding-left: 22px;
+    margin-top: 8px;
+  }
+  .fc-answer li {
+    margin-bottom: 8px;
+    line-height: 1.55;
+  }
+  .fc-answer ol { list-style: decimal; }
+  .fc-answer ul { list-style: disc; }
+  .fc-answer p { margin-bottom: 10px; }
+  .fc-answer strong { font-weight: 700; }
   
   .fc-hint {
     position: absolute; bottom: 14px; left: 36px; right: 36px;
-    font-size: 0.7rem; opacity: 0.35;
+    font-size: 0.7rem; opacity: 0.45;
     font-family: 'DM Mono', monospace;
   }
 
@@ -230,7 +245,7 @@
 
   .id-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px,1fr));
+    grid-template-columns: repeat(auto-fill, minmax(360px,1fr));
     gap: 20px;
   }
   .id-card {
@@ -274,9 +289,22 @@
   }
   .id-icon { font-size: 0.9rem; }
   .id-row-text {
-    font-size: 0.82rem; line-height: 1.55; color: var(--ink);
+    font-size: 0.82rem; line-height: 1.6; color: var(--ink);
     display: none;
+    margin-top: 8px;
   }
+  /* CRITICAL: Proper bullet styling for issues & debates */
+  .id-row-text ul {
+    padding-left: 20px;
+    margin: 6px 0;
+    list-style: disc;
+  }
+  .id-row-text li {
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .id-row-text strong { color: var(--ink); font-weight: 700; }
+  .id-row-text p { margin-bottom: 8px; }
   .id-row.open .id-row-text { display: block; }
   .id-row-arrow { margin-left: auto; transition: transform .2s; font-size: 0.7rem; }
   .id-row.open .id-row-arrow { transform: rotate(90deg); }
@@ -336,6 +364,55 @@
     color: var(--grey);
   }
 
+  .assumptions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px,1fr));
+    gap: 24px;
+  }
+  .assumption-card {
+    background: white; border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
+    border-top: 5px solid;
+  }
+  .assumption-card.bio { border-top-color: var(--bio); }
+  .assumption-card.cog { border-top-color: var(--cog); }
+  .assumption-card.lea { border-top-color: var(--lea); }
+  .assumption-card.soc { border-top-color: var(--soc); }
+  
+  .assumption-header {
+    padding: 16px 20px;
+    background: white;
+    border-bottom: 2px solid var(--soft);
+  }
+  .assumption-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 4px;
+  }
+  .assumption-header p {
+    font-size: 0.75rem; color: var(--grey);
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  
+  .assumption-body { padding: 16px 20px; }
+  .assumption-item {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--soft);
+  }
+  .assumption-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .assumption-title {
+    font-size: 0.9rem; font-weight: 600; margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .assumption-text {
+    font-size: 0.82rem; line-height: 1.6; color: var(--grey);
+  }
+
   .section-divider {
     grid-column: 1 / -1;
     display: flex; align-items: center; gap: 16px;
@@ -350,10 +427,11 @@
 
   @media (max-width: 700px) {
     .section { padding: 24px 16px; }
-    header { padding: 20px 16px; }
-    .flashcard { height: 350px; }
+    header { padding: 16px; }
+    .flashcard { min-height: 420px; }
     .fc-question { font-size: 1rem; }
     nav.tabs button { padding: 12px 14px; font-size: 0.8rem; }
+    nav.tabs { top: 60px; }
   }
 </style>
 </head>
@@ -367,10 +445,11 @@
 </header>
 
 <nav class="tabs">
-  <button class="active" onclick="showTab('flashcards')">🃏 Flashcards</button>
-  <button onclick="showTab('compare')">⚖️ Similarities & Differences</button>
-  <button onclick="showTab('issues')">🔍 Issues & Debates</button>
-  <button onclick="showTab('eval')">📊 Evaluation</button>
+  <button class="active" onclick="showTab('flashcards', this)">🃏 Flashcards</button>
+  <button onclick="showTab('assumptions', this)">📖 Approach Assumptions</button>
+  <button onclick="showTab('compare', this)">⚖️ Similarities & Differences</button>
+  <button onclick="showTab('issues', this)">🔍 Issues & Debates</button>
+  <button onclick="showTab('eval', this)">📊 Evaluation</button>
 </nav>
 
 <section id="flashcards" class="section active">
@@ -401,10 +480,22 @@
 
   <div class="fc-nav">
     <button class="btn-nav" onclick="prevCard()">← Previous</button>
-    <span class="fc-progress" id="fc-progress">1 / 54</span>
+    <span class="fc-progress" id="fc-progress">1 / 71</span>
     <button class="btn-nav primary" onclick="nextCard()">Next →</button>
     <button class="btn-nav" onclick="shuffleCards()" style="border-color:var(--accent);color:var(--accent)">⇄ Shuffle</button>
   </div>
+</section>
+
+<section id="assumptions" class="section">
+  <div class="flashcard-controls">
+    <button class="fc-filter active-all-assumptions" onclick="filterAssumptions('all',this)">All (4)</button>
+    <button class="fc-filter" onclick="filterAssumptions('bio',this)">🌱 Biological</button>
+    <button class="fc-filter" onclick="filterAssumptions('cog',this)">🧠 Cognitive</button>
+    <button class="fc-filter" onclick="filterAssumptions('lea',this)">📚 Learning</button>
+    <button class="fc-filter" onclick="filterAssumptions('soc',this)">👥 Social</button>
+    <span class="fc-count" id="assumption-count"></span>
+  </div>
+  <div class="assumptions-grid" id="assumptions-grid"></div>
 </section>
 
 <section id="compare" class="section">
@@ -432,17 +523,68 @@
 </section>
 
 <script>
+const APPROACHES = [
+  {
+    key: 'bio',
+    label: 'Biological Approach',
+    shortLabel: 'Biological',
+    color: '#2d6a4f',
+    assumptions: [
+      { title: 'Biological Basis of Behaviour', text: 'All behaviour has a physiological basis. Psychological processes are rooted in brain activity, neurotransmitters, hormones, and genetic factors.' },
+      { title: 'Materialism/Physical Reductionism', text: 'Mental states and behaviours can be reduced to and explained by physical/biological processes. Psychology should be based on biological science.' },
+      { title: 'Determinism', text: 'Behaviour is determined by biological factors (genetics, brain structure, biochemistry). Individuals have limited free will in determining their behaviour.' },
+      { title: 'Objective Measurement', text: 'Psychological phenomena should be measured objectively using scientific instruments (EEG, fMRI, hormone assays) rather than subjective self-reports.' },
+    ]
+  },
+  {
+    key: 'cog',
+    label: 'Cognitive Approach',
+    shortLabel: 'Cognitive',
+    color: '#1d3557',
+    assumptions: [
+      { title: 'Mind as Information Processor', text: 'The mind works like a computer, processing information through stages: input → processing → output. Thoughts, perceptions, and memories follow cognitive processes.' },
+      { title: 'Internal Mental States Matter', text: 'Internal mental processes (thoughts, beliefs, schemas, memories) are central to understanding behaviour. These cannot be directly observed but inferred from behaviour.' },
+      { title: 'Mediating Variables', text: 'The link between stimulus and response is mediated by cognitive processes. Two people may respond differently to the same stimulus because of different cognitive processing.' },
+      { title: 'Cognitive Universals', text: 'Core cognitive processes (memory, attention, perception) are similar across individuals and cultures, although content may vary.' },
+    ]
+  },
+  {
+    key: 'lea',
+    label: 'Learning Approach',
+    shortLabel: 'Learning',
+    color: '#7b2d8b',
+    assumptions: [
+      { title: 'Behaviour is Learned', text: 'Most behaviour is acquired through learning experiences, not innate. People are shaped by their environment and experiences.' },
+      { title: 'Environmental Determinism', text: 'Behaviour is determined by environmental factors and past experiences. Genetics plays a minor role; nurture dominates nature.' },
+      { title: 'Behaviour is Mechanistic', text: 'Behaviour follows lawful, predictable patterns. The same stimuli produce similar responses in similar organisms under similar conditions.' },
+      { title: 'Importance of Conditioning & Observation', text: 'Learning occurs through classical conditioning, operant conditioning, and observational learning. Reinforcement and punishment shape behaviour.' },
+    ]
+  },
+  {
+    key: 'soc',
+    label: 'Social Approach',
+    shortLabel: 'Social',
+    color: '#b5451b',
+    assumptions: [
+      { title: 'Social Influence is Powerful', text: 'Human behaviour is heavily influenced by other people, social norms, and group pressure. People conform, obey, and help based on social factors.' },
+      { title: 'Situational Factors Matter More Than Individual Traits', text: 'Social situations are more powerful determinants of behaviour than personality traits. The same person acts very differently in different social contexts.' },
+      { title: 'Interdependence & Social Nature', text: 'Humans are social beings who depend on others. Behaviour is better understood at the group/dyadic level than at the individual level.' },
+      { title: 'Roles & Norms Shape Behaviour', text: 'People follow social roles and norms that govern expected behaviour. These social scripts vary across cultures and situations.' },
+    ]
+  }
+];
+
 const STUDIES = [
   {
     id: 'dement', approach: 'bio', label: 'Biological',
     name: 'Dement & Kleitman (1957)', short: 'Sleep & Dreams',
     cards: [
-      { q: 'What were the four aims of Dement & Kleitman?', a: '1) Dream recall in REM vs non-REM sleep. 2) Link between estimated dream length and REM duration. 3) Whether eye movement patterns relate to dream content. 4) Correlation between REM duration and words in dream narrative.' },
-      { q: 'Describe the detailed procedure of Dement & Kleitman.', a: 'Each participant reported to lab before usual bedtime. Avoided alcohol & caffeine that day. 2+ electrodes placed near eyes to record eye movements; 2–3 fixed to scalp to record brain waves. Wires tied at top of head to prevent tangling. EEG run all night in adjacent room. Participants woken at various times in both REM & non-REM by loud doorbell. Reported dreaming, described dream content into recording device. Experimenter occasionally entered for follow-up. Sleep timing: 21% awakenings 1st 2hrs, 29% hrs 2–4, 28% hrs 4–6, 22% hrs 6–8.' },
-      { q: 'Key finding for Aim 1: dream recall by sleep stage', a: '80% of REM awakenings produced dream recall vs only 7% of non-REM awakenings. Highly statistically significant.' },
-      { q: 'Key finding for Aim 2: duration estimate accuracy', a: 'Participants correctly estimated 5 vs 15 minute dreaming with 83% accuracy from 111 awakenings. One participant only 65% accurate, tended to underestimate.' },
-      { q: 'Key finding for Aim 3: eye movement patterns and dream content', a: 'Vertical movements correlated with climbing/throwing dreams. Horizontal with watching people throw tomatoes. Little movement with driving. Mixed movements with talking to group. Eye movement direction matched dream content.' },
-      { q: 'REM cycle frequency findings', a: 'REM never occurred immediately after sleep onset; occurred at regular intervals throughout night. Frequency constant per participant but length varied between participants: 70–104 minutes average (mean 92 min). Duration: 3–50 minutes (average 20 min). Longer later in night.' },
+      { q: 'What were the four aims of Dement & Kleitman?', a: '<ol><li>To see if dream recall occurs during REM or non-REM sleep</li><li>To see if there is a link between the estimate of dream length and length of REM period</li><li>To see if the pattern of eye movements (vertical/horizontal) is related to dream content</li><li>To see if there is a positive correlation between the length of REM and the number of words given in a dream narrative</li></ol>' },
+      { q: 'Describe the detailed procedure of Dement & Kleitman.', a: '<p><strong>Setup:</strong></p><ul><li>Reported to lab before usual bedtime</li><li>Avoided alcohol & caffeine that day</li><li>2+ electrodes placed near eyes to record eye movements</li><li>2-3 electrodes fixed to scalp to record brain waves</li><li>Wires tied at top of head to prevent tangling</li><li>EEG run all night in adjacent room</li></ul><p><strong>During Sleep:</strong></p><ul><li>Woken at various times in REM & non-REM by loud doorbell</li><li>Asked if dreaming, then described dream into recording device</li><li>Experimenter occasionally entered for follow-up questions</li></ul><p><strong>Sleep timing distribution:</strong></p><ul><li>21% awakenings in hours 0-2</li><li>29% in hours 2-4</li><li>28% in hours 4-6</li><li>22% in hours 6-8</li></ul>' },
+      { q: 'Key finding: Dream recall by sleep stage', a: '<ul><li><strong>80%</strong> of REM awakenings produced dream recall</li><li>Only <strong>7%</strong> of non-REM awakenings produced dream recall</li><li>Highly statistically significant difference</li><li>Strong evidence that dreams occur in REM sleep</li></ul>' },
+      { q: 'Key finding: Duration estimate accuracy', a: '<ul><li>Participants correctly estimated 5 vs 15 minute dreaming with <strong>83% accuracy</strong></li><li>Based on 111 awakenings</li><li>One participant only 65% accurate</li><li>This participant tended to underestimate dream length</li></ul>' },
+      { q: 'Key finding: Eye movement patterns and dream content', a: '<ul><li><strong>Vertical movements</strong> = climbing/throwing dreams</li><li><strong>Horizontal movements</strong> = watching people throw tomatoes</li><li><strong>Little movement</strong> = driving</li><li><strong>Mixed movements</strong> = talking to group</li><li>Eye movement direction matched dream content</li></ul>' },
+      { q: 'REM cycle frequency findings', a: '<ul><li>REM never occurred immediately after sleep onset</li><li>Occurred at regular intervals throughout night</li><li>Frequency constant per participant but length varied between participants</li><li>Range: 70-104 minutes (mean 92 minutes)</li><li>Duration: 3-50 minutes (average 20 minutes)</li><li>REM periods longer later in night</li></ul>' },
     ],
     method: 'Laboratory experiment + correlation + interview; EEG & electrodes',
     sample: '9 adults (7 male, 2 female); self-referred; non-representative; androcentric',
@@ -450,28 +592,28 @@ const STUDIES = [
     ethics: 'Informed consent; no deception about EEG; participants could leave; low-risk sleep disruption; no physical/psychological harm',
     validity: 'High internal (controlled lab, objective EEG); low ecological validity (electrodes differ from natural sleep)',
     issues: {
-      nature_nurture: 'Supports nature—dreaming linked to REM (biological sleep stage). Shows physiological mechanisms govern dreaming with no learned/cultural role.',
-      ind_sit: 'Supports biological individual differences—REM frequency constant per person but varied between participants (70–104 min). Situational context (lab) controlled.',
-      applications: 'Understanding REM=dreaming led to clinical treatments for sleep disorders (sleep apnoea, narcolepsy, PTSD nightmares). REM monitoring now standard in sleep clinics.',
-      ethics: 'Low concern: informed consent, no deception, no temporary sleep disruption, low-risk.',
+      nature_nurture: '<ul><li><strong>Supports NATURE</strong>—dreaming linked to REM (biological sleep stage)</li><li>Shows physiological mechanisms govern dreaming</li><li>No evidence of learned or cultural role in dreaming itself</li><li>Dream content may reflect experience (nurture) but dreaming itself is biological</li><li>REM cycles appear universal across ages and cultures</li><li>EEG patterns objectively document biological basis</li><li>Demonstrates brain activity determines dream occurrence, not learning or environment</li></ul>',
+      ind_sit: '<ul><li><strong>Supports BIOLOGICAL INDIVIDUAL DIFFERENCES</strong></li><li>REM frequency constant per individual but varied between participants (70-104 min)</li><li>Shows individual variations in sleep patterns are stable and consistent</li><li>Situational context (lab) controlled; findings show individual biological variation</li><li>Some people naturally have longer REM cycles; others shorter</li><li>These differences appear to be stable traits, not influenced by lab situation</li><li>Demonstrates individuals have different biological sleep architectures</li></ul>',
+      applications: '<ul><li>Understanding REM=dreaming led to clinical treatments:<ul><li>Sleep apnoea diagnosis and monitoring</li><li>Narcolepsy management</li><li>PTSD nightmare treatment</li><li>REM sleep behaviour disorder intervention</li></ul></li><li>REM monitoring now <strong>STANDARD</strong> in sleep clinics worldwide</li><li>Used to diagnose and treat sleep-related issues</li><li>Sleep deprivation research built on this foundation</li><li>Allows clinicians to objectively measure sleep quality</li><li>Led to development of sleep medicine as medical specialty</li></ul>',
+      ethics: '<p><strong>Strengths (Low Concern):</strong></p><ul><li>Informed consent obtained</li><li>No deception about EEG procedure</li><li>No permanent sleep disruption</li><li>Low-risk procedure</li></ul><p><strong>Ethical strengths included:</strong></p><ul><li>Confidentiality—researchers used participants\' initials only</li><li>No personal details shared</li><li>Prevented embarrassment about personal dream content being revealed</li><li>Participants could leave at any time</li><li>No physical or psychological harm</li></ul>',
     },
     strengths: [
-      { title: 'Objective measurement via EEG', text: 'EEG objectively recorded brain wave activity, removing subjective interpretation in sleep stage determination. Increases reliability and internal validity.' },
-      { title: 'Operationalised variables', text: 'IV (REM vs non-REM) and DV (dream recall: yes/no) clearly defined, making study replicable.' },
+      { title: 'Objective measurement via EEG', text: 'EEG objectively recorded brain wave activity, removing subjective interpretation. Increases reliability and internal validity.' },
+      { title: 'Controlled repeated measures', text: 'All participants experienced both REM and non-REM conditions, controlling for individual differences in sleep patterns.' },
     ],
     weaknesses: [
       { title: 'Small, unrepresentative sample', text: 'Only 9 participants, 7 male. May not generalise to females, children, older adults. Limits population validity.', data: 'N=9; 7M, 2F' },
-      { title: 'Low ecological validity', text: 'Laboratory with electrode headgear differs from natural sleep; may alter sleep patterns.' },
+      { title: 'Low ecological validity', text: 'Laboratory with electrode headgear differs from natural sleep; may alter sleep patterns and dream content.' },
     ]
   },
   {
     id: 'hassett', approach: 'bio', label: 'Biological',
     name: 'Hassett et al. (2008)', short: 'Monkey Toy Preferences',
     cards: [
-      { q: 'What were Hassett et al.\'s aims?', a: '1) Test if sex differences in toy preferences result from biological factors (prenatal hormones) rather than socialisation. 2) Investigate if male & female rhesus monkeys have similar toy preferences to human infants despite no socialisation with human toys.' },
-      { q: 'Describe the sample and toys in Hassett et al.', a: '34 rhesus monkeys (11 males, 23 females) at research centre for 25 years in outdoor enclosure. Wheeled toys: police car, ball with wheels ("masculine" toys). Plush toys: stuffed dog, doll ("feminine" toys). Seven trials with different toy pairs. Behaviours filmed & coded: extended touch (placing hand/foot), hold (stationary limb support), contact (gentle manipulation), proximity (distance from toy).' },
-      { q: 'Key results: sex differences in toy interaction', a: 'Males spent significantly more time with wheeled toys (mean 4.76 min vs females 1.27 min). Females played longer with plush toys. Results mirrored human infant preferences (Berenbaum & Hines 1992), suggesting biological/hormonal influences.' },
-      { q: 'Duration of play differences', a: 'Female play with wheels much shorter (1.27 vs 4.76 min). Males showed sustained interest in wheels; females did not.' },
+      { q: 'What were Hassett et al.\'s aims?', a: '<ol><li>Test if sex differences in toy preferences result from biological factors (prenatal hormones) rather than socialisation</li><li>Investigate if male & female rhesus monkeys have similar toy preferences to human infants despite no socialisation with human toys</li></ol>' },
+      { q: 'Describe the sample and toys in Hassett et al.', a: '<p><strong>Sample:</strong></p><ul><li>34 rhesus monkeys</li><li>11 males, 23 females</li><li>Research centre with 25-year-old social group</li><li>Outdoor enclosure</li></ul><p><strong>Toys used:</strong></p><ul><li><strong>Wheeled toys ("masculine"):</strong> police car, ball with wheels</li><li><strong>Plush toys ("feminine"):</strong> stuffed dog, doll</li></ul><p><strong>Procedure:</strong></p><ul><li>Seven trials with different toy pairs</li><li>Behaviours filmed & coded</li><li>Behaviours measured: extended touch, hold, contact, proximity</li></ul>' },
+      { q: 'Key results: Sex differences in toy interaction', a: '<ul><li><strong>Males:</strong> spent significantly more time with wheeled toys (mean 4.76 min)</li><li><strong>Females:</strong> only 1.27 min with wheeled toys</li><li>Females played longer with plush toys</li><li>Results mirrored human infant preferences</li><li>Suggests biological/hormonal influences on toy preferences</li></ul>' },
+      { q: 'Duration of play differences', a: '<ul><li>Female play with wheels much shorter: 1.27 min vs Males 4.76 min</li><li>Males showed sustained interest in wheeled toys</li><li>Females did not show same sustained interest</li><li>Significant sex difference in duration of toy interaction</li></ul>' },
     ],
     method: 'Observation via video analysis; behavioural checklist; natural experiment',
     sample: '34 rhesus monkeys (11M, 23F); unequal groups; non-human; centre-reared',
@@ -479,30 +621,30 @@ const STUDIES = [
     ethics: 'Captive monkeys; exposure to novel objects; no physical harm; cost–benefit debatable',
     validity: 'High ecological (naturalistic enclosure); observer bias possible; inter-rater reliability needed',
     issues: {
-      nature_nurture: 'Supports nature. Monkeys cannot be socialised into gender roles yet showed sex-typical preferences, supporting biological/hormonal explanation.',
-      ind_sit: 'Individual (biological sex) differences. Male/female monkeys behaved differently based on sex, not situational factors.',
-      applications: 'Insights into sex-typed toy preferences; implications for gender-neutral toy campaigns; understanding congenital adrenal hyperplasia in girls.',
-      ethics: 'Captive monkeys raise ethical concerns. Researchers must weigh captivity cost against developmental insights gained.',
+      nature_nurture: '<ul><li><strong>Strongly supports NATURE</strong></li><li>Monkeys cannot be socialised into gender roles like humans</li><li>Yet showed sex-typical preferences for "masculine" vs "feminine" toys</li><li>Supports biological/hormonal explanation over social learning</li><li>Inspired by research on Congenital Adrenal Hyperplasia (CAH):<ul><li>Girls with CAH exposed to higher prenatal androgens</li><li>Show preference for stereotypically male toys</li><li>Despite parental encouragement for feminine play</li></ul></li><li>Studying monkeys helps separate effects of nature and nurture</li><li>Evolutionary continuity between monkeys and humans</li></ul>',
+      ind_sit: '<ul><li><strong>Individual (biological sex) differences</strong></li><li>Male/female monkeys behaved differently based on sex, not situational factors</li><li>Suggests biological sex-typing</li><li>Shows boys are more likely to show "sex-typed" behaviour than girls</li><li>Boys show stereotypically masculine behaviours even when not being observed</li><li>Girls less consistent with sex-typed feminine behaviour, both privately and in public</li></ul>',
+      applications: '<ul><li>Insights into sex-typed toy preferences</li><li>Implications for gender-neutral toy campaigns</li><li>Understanding congenital adrenal hyperplasia (CAH) in girls</li><li>Informs debates about toy marketing and gendering</li><li>Helps explain why early childhood toy preferences emerge before socialisation effects could fully take hold</li></ul>',
+      ethics: '<p><strong>Strengths:</strong></p><ul><li>Followed National Institutes of Health\'s Guide for Care and Use of Laboratory Animals</li><li>Research regulated by Emory University Institutional Animal Care and Use Committee</li><li>Monkeys housed in usual social groups</li><li>25-metre square outdoor enclosure</li><li>Temperature-controlled indoor area</li><li>Constant access to water</li><li>Fed monkey chow twice daily, fresh fruit and vegetables daily</li><li>Familiar with keepers entering enclosure—not subjected to additional stress</li></ul><p><strong>Concerns:</strong></p><ul><li>Captive monkeys raise ethical concerns about welfare</li><li>Cost-benefit analysis of captivity versus knowledge gained is debatable</li></ul>',
     },
     strengths: [
-      { title: 'Controlled comparison', text: 'Non-human primates cannot be socialised into gender norms, isolating biological factors. Strong evidence for nature explanation.' },
+      { title: 'Controlled comparison isolates biology', text: 'Non-human primates cannot be socialised into gender norms, isolating biological factors. Strong evidence for nature explanation.' },
       { title: 'Behavioural checklist', text: 'Standardised definitions allowed consistent recording by multiple observers, improving reliability.' },
     ],
     weaknesses: [
       { title: 'Unequal group sizes & generalisation', text: 'Only 11 males vs 23 females. May not generalise to humans or other primates.', data: '11M vs 23F monkeys' },
-      { title: 'Anthropomorphism risk', text: 'Categorising behaviour as "masculine/feminine" imposes human concepts on animals, reducing validity.' },
+      { title: 'Anthropomorphism risk', text: 'Categorising behaviour as "masculine/feminine" imposes human concepts on animals.' },
     ]
   },
   {
     id: 'holzel', approach: 'bio', label: 'Biological',
     name: 'Hölzel et al. (2011)', short: 'Mindfulness & Brain Scans',
     cards: [
-      { q: 'What were Hölzel et al.\'s aims?', a: '1) Identify if regular MBSR leads to measurable neurological changes. 2) Identify which brain structures changed after 8-week MBSR programme.' },
-      { q: 'Describe the MBSR programme components.', a: 'Evidence-based 8-week programme: 2.5-hour weekly group meetings + one 6.5-hour training day. Three components: body scanning (focus on each body part sequentially), yoga (physical & mental stretches, breathing), sitting meditation. Participants practised at home daily, recorded in diaries. Mean total: 22.6 hours over 8 weeks (~27 min/day). Breakdown: body scan 699 min, yoga 327 min, sitting meditation 332 min.' },
-      { q: 'Sample and design of Hölzel et al.', a: '33 right-handed adults aged 25–55 from MBSR courses, New England USA. Experimental (16): 10F, 6M (mean age 38). Waitlist control (17): 6F, 11M. Independent measures + longitudinal over 8 weeks. MRI scans at baseline & week 8.' },
-      { q: 'Key grey matter changes', a: 'Significant increase in: left hippocampus, posterior cingulate cortex, temporoparietal junction, cerebellum (two locations including brainstem). No changes in insulae (unlike earlier research). Pre-training groups showed no differences, so week 8 differences due to MBSR, not pre-existing individual differences.' },
-      { q: 'Mindfulness improvements by FFMQ', a: 'Significant improvements in: "acting with awareness", "observing", "non-judging". Did NOT improve: "describing", "non-reactivity". FFMQ = 39-item questionnaire, 1–5 scale.' },
-      { q: 'Relationship between practice and brain changes', a: 'Grey matter changes NOT correlated with hours spent on exercises or FFMQ changes. Brain changes not simply dose-dependent; other factors influence neuroplasticity.' },
+      { q: 'What were Hölzel et al.\'s aims?', a: '<ol><li>Identify if regular MBSR (Mindfulness-Based Stress Reduction) leads to measurable neurological changes</li><li>Identify which brain structures changed after 8-week MBSR programme</li></ol>' },
+      { q: 'Describe the MBSR programme components.', a: '<p><strong>Programme structure:</strong></p><ul><li>8-week evidence-based programme</li><li>2.5-hour weekly group meetings</li><li>One 6.5-hour training day</li><li>Daily home practice</li></ul><p><strong>Three components:</strong></p><ul><li>Body scanning</li><li>Yoga</li><li>Sitting meditation</li></ul><p><strong>Practice statistics:</strong></p><ul><li>Mean total: 22.6 hours over 8 weeks (~27 min/day)</li><li>Body scan: 699 minutes</li><li>Yoga: 327 minutes</li><li>Sitting meditation: 332 minutes</li></ul>' },
+      { q: 'Sample and design of Hölzel et al.', a: '<p><strong>Sample:</strong></p><ul><li>33 right-handed adults</li><li>Aged 25-55 years</li><li>From MBSR courses, New England USA</li></ul><p><strong>Groups:</strong></p><ul><li><strong>Experimental (16):</strong> 10F, 6M (mean age 38)</li><li><strong>Waitlist control (17):</strong> 6F, 11M</li></ul><p><strong>Design:</strong></p><ul><li>Independent measures + repeated measures</li><li>8-week longitudinal study</li><li>MRI scans at baseline & week 8</li></ul>' },
+      { q: 'Key grey matter changes', a: '<p><strong>Significant increases in:</strong></p><ul><li>Left hippocampus</li><li>Posterior cingulate cortex</li><li>Temporoparietal junction</li><li>Cerebellum (two locations including brainstem)</li></ul><p><strong>No changes in:</strong></p><ul><li>Insulae (unlike earlier research)</li></ul><p><strong>Key conclusion:</strong></p><ul><li>Pre-training groups showed no differences</li><li>Week 8 differences due to MBSR, not pre-existing individual differences</li></ul>' },
+      { q: 'Mindfulness improvements by FFMQ', a: '<p><strong>Significant improvements in:</strong></p><ul><li>"Acting with awareness"</li><li>"Observing"</li><li>"Non-judging"</li></ul><p><strong>Did NOT improve:</strong></p><ul><li>"Describing"</li><li>"Non-reactivity"</li></ul><p><strong>FFMQ details:</strong></p><ul><li>39-item questionnaire</li><li>1-5 rating scale</li></ul>' },
+      { q: 'Relationship between practice and brain changes', a: '<ul><li>Grey matter changes <strong>NOT</strong> correlated with hours spent on exercises</li><li>Grey matter changes <strong>NOT</strong> correlated with FFMQ changes</li><li>Brain changes not simply dose-dependent</li><li>Other factors influence neuroplasticity</li><li>Suggests complex relationship between practice and brain change</li></ul>' },
     ],
     method: 'Experiment + correlation; longitudinal; MRI scans + FFMQ + diary',
     sample: '33 adults (25–55 yrs, mean 38); opportunity sample from MBSR courses; all right-handed; US-based',
@@ -510,17 +652,17 @@ const STUDIES = [
     ethics: 'Excluded metal implants/claustrophobia; 2 allowed to withdraw; waitlist controls received MBSR after (ethical justification)',
     validity: 'High internal (controlled MRI analysis); diary-keeping may lack reliability; low ecological validity',
     issues: {
-      nature_nurture: 'Supports both: brain regions change through learned practice. Shows neuroplasticity—nurture changes nature.',
-      ind_sit: 'Both: individual differences in baseline stress moderate outcomes. Situational MBSR programme caused neurological changes.',
-      applications: 'MBSR now used clinically for stress, anxiety, chronic pain, substance abuse. Understanding grey matter changes validates treatment.',
-      ethics: 'Excluded vulnerable participants; waitlist control ethical; participants allowed to withdraw.',
+      nature_nurture: '<ul><li><strong>Supports BOTH nature AND nurture</strong></li><li>Brain regions can change through learned practice (mindfulness)</li><li>Demonstrates <strong>neuroplasticity</strong>—nurture changes nature</li><li>Shows the brain (nature) is not fixed—can be modified by experience (nurture)</li><li>Participating in mindfulness/yoga can alter brain structure</li><li>Increases hippocampal grey matter</li><li>Helps participants feel less stressed</li><li>Example of nurture overriding nature</li><li>Opens up understanding that biological structures respond to behavioural interventions</li></ul>',
+      ind_sit: '<ul><li><strong>Both individual AND situational factors</strong></li><li>Individual differences in baseline stress moderate outcomes</li><li>Situational MBSR programme caused neurological changes</li><li>Suggests individual differences in stress may be related to structural differences in:<ul><li>Cingulate cortex</li><li>Temporoparietal junction</li><li>Cerebellum</li></ul></li><li>Example of how psychology can explain individual differences</li><li>Shows situational interventions can produce measurable individual change</li></ul>',
+      applications: '<ul><li>MBSR now used <strong>clinically</strong> for:<ul><li>Stress management</li><li>Anxiety disorders</li><li>Chronic pain</li><li>Substance abuse</li><li>Depression</li></ul></li><li>Understanding grey matter changes validates treatment</li><li>Provides scientific evidence for mindfulness-based therapies</li><li>Influences mental health treatment programmes</li><li>Used in workplace stress reduction</li><li>Implemented in schools for student wellbeing</li></ul>',
+      ethics: '<p><strong>Protection from harm—Strengths:</strong></p><ul><li>Excluded participants with metallic implants (could be affected by MRI magnets)</li><li>Excluded those with claustrophobia (fear of MRI scanner)</li><li>Two participants allowed to withdraw after first scan due to discomfort</li><li>Demonstrates respect for participant wellbeing</li></ul><p><strong>Waitlist control ethical strength:</strong></p><ul><li>Control group received MBSR <strong>after</strong> the study</li><li>Did not deny benefits of treatment</li><li>All participants ultimately had access to MBSR programme</li><li>Ethically justifies the control group methodology</li></ul>',
     },
     strengths: [
       { title: 'Objective neurological measurement', text: 'MRI scans with voxel-based morphometry provide objective, quantifiable brain data, reducing subjectivity.' },
       { title: 'Longitudinal & control group', text: 'Pre- & post- scans with waitlist control allow causal inferences about MBSR effects.' },
     ],
     weaknesses: [
-      { title: 'Small sample & lack of standardisation', text: 'N=33. Participants chose own MBSR exercises at home, reducing standardisation and internal validity.', data: 'N=33; mean 22.6hrs (SD 6.3)' },
+      { title: 'Small sample & lack of standardisation', text: 'N=33. Participants chose own MBSR exercises at home, reducing standardisation.', data: 'N=33; mean 22.6hrs (SD 6.3)' },
       { title: 'Unequal sex ratio', text: 'Experimental: 6M/10F; control: 11M/6F. Gender differences may confound grey matter changes.' },
     ]
   },
@@ -528,87 +670,87 @@ const STUDIES = [
     id: 'andrade', approach: 'cog', label: 'Cognitive',
     name: 'Andrade (2010)', short: 'Doodling & Attention',
     cards: [
-      { q: 'What were Andrade\'s aims?', a: '1) Investigate if doodling improves attention to auditory information. 2) Investigate if doodling affects later recall of auditory information.' },
-      { q: 'Describe the sample and procedure in Andrade.', a: '40 adults aged 18–55 from MRC Applied Psychology Unit. Doodling group (20: 17F, 3M) vs control (20: 18F, 2M). Listened to boring mock telephone message about party (8 names, 8 places). Doodling group: shaded alternating rows of 10 circles & 10 squares (~1cm diameter) on A4 paper while listening. Control: sat with lined paper, no instructions. After: surprise memory tests for monitored (names) & incidental (places) information.' },
-      { q: 'Key monitoring accuracy results', a: 'Doodlers: mean 7.8 names (SD 0.4) vs non-doodlers 7.1 (SD 1.1). Final monitoring score (after false alarm deduction): doodlers 7.7 vs controls 6.9. Significantly higher in doodling group. Doodlers: 15/20 full marks (8/8); controls: 9/20.' },
-      { q: 'Key recall results', a: 'Total recall (out of 16): doodlers 7.5 vs non-doodlers 5.8 (29% higher). Monitored info (names): doodlers 5.1 vs controls 4.0. Incidental info (places): doodlers 2.4 vs controls 1.8.' },
-      { q: 'Amount of doodling by participants', a: 'Experimental group shaded average 36.3 shapes (range 3–110). One shaded none & was replaced. Control group did not doodle.' },
+      { q: 'What were Andrade\'s aims?', a: '<ol><li>Investigate if doodling improves attention to auditory information</li><li>Investigate if doodling affects later recall of auditory information</li></ol>' },
+      { q: 'Describe the sample and procedure in Andrade.', a: '<p><strong>Sample:</strong></p><ul><li>40 adults aged 18-55</li><li>From MRC Applied Psychology Unit</li><li>Doodling group (20): 17F, 3M</li><li>Control group (20): 18F, 2M</li></ul><p><strong>Procedure:</strong></p><ul><li>Listened to boring mock telephone message about party</li><li>Message contained 8 names and 8 places</li><li><strong>Doodling group:</strong> shaded alternating rows of 10 circles & 10 squares (~1cm diameter) on A4 paper</li><li><strong>Control:</strong> sat with lined paper, no instructions</li><li>After: surprise memory tests for monitored (names) & incidental (places) information</li></ul>' },
+      { q: 'Key monitoring accuracy results', a: '<ul><li><strong>Doodlers:</strong> mean 7.8 names (SD 0.4)</li><li><strong>Non-doodlers:</strong> 7.1 names (SD 1.1)</li><li>Final monitoring score: doodlers 7.7 vs controls 6.9</li><li>Doodling group significantly higher</li><li>Doodlers: 15/20 got full marks (8/8)</li><li>Controls: only 9/20 got full marks</li></ul>' },
+      { q: 'Key recall results', a: '<p><strong>Total recall (out of 16):</strong></p><ul><li>Doodlers: 7.5</li><li>Non-doodlers: 5.8</li><li><strong>29% higher</strong> recall for doodlers</li></ul><p><strong>Monitored info (names):</strong></p><ul><li>Doodlers: 5.1</li><li>Controls: 4.0</li></ul><p><strong>Incidental info (places):</strong></p><ul><li>Doodlers: 2.4</li><li>Controls: 1.8</li></ul>' },
+      { q: 'Amount of doodling by participants', a: '<ul><li>Experimental group shaded average <strong>36.3 shapes</strong></li><li>Range: 3-110 shapes</li><li>One participant shaded none and was replaced</li><li>Control group did not doodle</li></ul>' },
     ],
     method: 'Laboratory experiment; independent measures; listening task + memory test',
-    sample: '40 adults (35F, 5M) aged 18–55; from MRC Applied Psychology Unit; Western, educated population',
-    design: 'Independent measures: doodling vs control. IV: doodling allowed/not. DV: monitoring accuracy, monitored recall, incidental recall (max 8 each).',
+    sample: '40 adults (35F, 5M) aged 18–55; from MRC Applied Psychology Unit; Western, educated',
+    design: 'Independent measures: doodling vs control. IV: doodling allowed/not. DV: monitoring accuracy, monitored recall, incidental recall.',
     ethics: 'Mild deception about purpose; fully debriefed; no psychological harm',
     validity: 'High internal (controlled lab, random allocation); low ecological (prescribed shapes ≠ spontaneous doodling)',
     issues: {
-      nature_nurture: 'Supports nurture. Doodling is learned behaviour. Environmental intervention improves cognitive performance.',
-      ind_sit: 'Situational: boring lecture + doodling allowed affects attention. Individual differences controlled by random allocation.',
-      applications: 'Students can use doodling as concentration aid during lectures/meetings. Teachers could allow doodling to improve retention.',
-      ethics: 'Mild deception; debriefed; no harm.',
+      nature_nurture: '<ul><li><strong>Supports NURTURE</strong></li><li>Doodling is a learned behaviour</li><li>Environmental intervention (doodling task) improves cognitive performance</li><li>Cognitive processes can be enhanced through external strategies</li><li>Shows attention/recall can be modified by environment, not solely determined by innate ability</li><li>Suggests cognitive strategies are flexible and can be trained</li></ul>',
+      ind_sit: '<ul><li><strong>Strongly situational</strong></li><li>Boring lecture + doodling allowed affects attention</li><li>Same individuals would perform better/worse depending on situation</li><li>Individual differences controlled by random allocation</li><li>Shows situation (whether doodling is allowed) determines cognitive performance</li><li>Random allocation ensured individual cognitive abilities did not bias results</li></ul>',
+      applications: '<ul><li><strong>Educational applications:</strong><ul><li>Students can use doodling as concentration aid during lectures</li><li>Teachers could allow doodling to improve retention</li></ul></li><li><strong>Workplace applications:</strong><ul><li>Useful during long meetings</li><li>Can improve note-taking performance</li><li>Helps with phone calls and conferences</li></ul></li><li>Challenges traditional view that doodling is distracting</li><li>Shows simple strategies can boost cognitive performance</li><li>Could inform classroom rules about fidget toys/notebooks</li></ul>',
+      ethics: '<p><strong>Concerns:</strong></p><ul><li>Mild deception about purpose of study</li><li>Before tape, told "I don\'t want you to remember any of it"</li><li>This was untrue—participants given surprise memory test afterwards</li><li>Deception was necessary—otherwise participants would concentrate more</li><li>Meant participants couldn\'t give fully informed consent</li></ul><p><strong>Strengths:</strong></p><ul><li>Fully debriefed afterwards</li><li>No psychological harm caused</li><li>Low-stakes task (listening to phone message)</li></ul>',
     },
     strengths: [
       { title: 'Controlled laboratory design', text: 'Random allocation controlled for individual memory differences. Independent measures avoids demand characteristics.' },
-      { title: 'Both monitoring and memory measured', text: 'Both accuracy during listening AND later recall provide comprehensive evidence for doodling benefits.' },
+      { title: 'Both monitoring and memory measured', text: 'Both accuracy during listening AND later recall provide comprehensive evidence.' },
     ],
     weaknesses: [
       { title: 'Low ecological validity', text: 'Prescribed shapes ≠ real doodling. Differs from spontaneous drawing.' },
-      { title: 'Unrepresentative sample', text: 'Mostly female (35/40) from single unit. May not generalise to children or other demographics.', data: '35F out of 40' },
+      { title: 'Unrepresentative sample', text: 'Mostly female (35/40) from single unit. May not generalise to children.', data: '35F out of 40' },
     ]
   },
   {
     id: 'baron', approach: 'cog', label: 'Cognitive',
     name: 'Baron-Cohen et al. (2001)', short: 'Eyes Test (Theory of Mind)',
     cards: [
-      { q: 'What were Baron-Cohen et al.\'s three aims?', a: '1) Test HFA/AS adults on revised Eyes Test to see if deficits persist. 2) Investigate negative correlation between AQ & Eyes Test scores. 3) Test if females score higher than males.' },
-      { q: 'Describe the Eyes Test stimulus and format.', a: 'Revised test: 36 items (original 25). Each shows eyes only (black-&-white, tightly cropped). Select which of 4 words matches emotion/cognitive state. One correct, three foils. Improvements: 25→36 items; 2→4 response options; omitted items guessable from eye direction; equal male/female faces; foils similar to target (not semantic opposites); complex mental states only; glossary included. Two authors created items; eight judges (4F, 4M) verified; 5/8 needed agreement.' },
-      { q: 'Describe the four participant groups.', a: 'Group 1: 15 HFA/AS adults (all male, age 29.7, IQ 115); from National Autistic Society. Group 2: 122 neurotypical controls (age 46.5); community/education classes. Group 3: 103 Cambridge students (53M, 50F). Group 4: 14 Tourette Syndrome (clinical control).' },
-      { q: 'Key Eyes Test results by group.', a: 'Group 1 (HFA/AS) significantly worse than all others. Females scored higher than males (not significant). Group 1 significantly worse on AQ than Groups 3 & 4. Males scored higher on AQ than females. No correlation: Eyes Test score & IQ. Negative correlation: AQ & Eyes Test (r = –0.53).' },
-      { q: 'Why was Tourette Syndrome group included?', a: 'Clinical control—neurodevelopmental condition other than autism. If they scored normally, poor scores would be specific to HFA/AS, not general neurodevelopmental differences.' },
+      { q: 'What were Baron-Cohen et al.\'s three aims?', a: '<ol><li>Test HFA/AS adults on revised Eyes Test to see if deficits persist</li><li>Investigate negative correlation between AQ & Eyes Test scores</li><li>Test if females score higher than males on the Eyes Test</li></ol>' },
+      { q: 'Describe the Eyes Test stimulus and format.', a: '<p><strong>Revised test details:</strong></p><ul><li>36 items (original was 25)</li><li>Each shows eyes only (black-and-white, tightly cropped)</li><li>Select which of 4 words matches emotion/cognitive state</li><li>One correct answer, three foils</li></ul><p><strong>Improvements over original:</strong></p><ul><li>25 → 36 items</li><li>2 → 4 response options</li><li>Omitted items guessable from eye direction</li><li>Equal male/female faces</li><li>Foils similar to target (not semantic opposites)</li><li>Complex mental states only</li><li>Glossary included</li><li>Validated by 8 judges (4M, 4F)</li></ul>' },
+      { q: 'Describe the four participant groups.', a: '<p><strong>Group 1:</strong> 15 HFA/AS adults</p><ul><li>All male, age 29.7, IQ 115</li><li>From National Autistic Society</li></ul><p><strong>Group 2:</strong> 122 neurotypical controls</p><ul><li>Age 46.5</li><li>Community/education classes</li></ul><p><strong>Group 3:</strong> 103 Cambridge students</p><ul><li>53M, 50F</li></ul><p><strong>Group 4:</strong> 14 Tourette Syndrome</p><ul><li>Clinical control (other neurodevelopmental condition)</li></ul>' },
+      { q: 'Key Eyes Test results by group.', a: '<ul><li><strong>Group 1 (HFA/AS)</strong> significantly worse than all others</li><li>Females scored higher than males (not significant)</li><li>Group 1 significantly worse on AQ than Groups 3 & 4</li><li>Males scored higher on AQ than females</li><li>No correlation between Eyes Test score & IQ</li><li><strong>Negative correlation</strong>: AQ & Eyes Test (r = –0.53)</li></ul>' },
+      { q: 'Why was Tourette Syndrome group included?', a: '<ul><li><strong>Clinical control</strong>—neurodevelopmental condition other than autism</li><li>Tests if poor scores are specific to HFA/AS or general neurodevelopmental</li><li>If Tourette group scored normally → poor scores specific to autism</li><li>Result: Tourette group performed similarly to controls</li><li>Confirms theory of mind deficits unique to autism, not all neurodevelopmental conditions</li></ul>' },
     ],
     method: 'Experiment + correlation; Eyes Test + AQ questionnaire',
     sample: '254+ participants across 4 groups; volunteer/opportunity samples; UK-based; adults only; Group 1 all male',
     design: 'Independent measures (groups compared). IV: diagnostic group. DV: Eyes Test score (0–36), AQ score. Correlational analysis.',
     ethics: 'Informed consent from all; low risk (eyes photographs only); Tourette group ethically justified as control; no deception',
-    validity: 'High validity of Eyes Test (validated instrument); demand characteristics possible; decontextualised eyes lack real-world social interaction',
+    validity: 'High validity of Eyes Test; demand characteristics possible; decontextualised eyes lack real-world social interaction',
     issues: {
-      nature_nurture: 'Supports nature: differences in theory of mind linked to biological/neurological differences, not learning/socialisation.',
-      ind_sit: 'Individual differences—intrinsic cognitive differences in reading mental states, not situational pressures.',
-      applications: 'Eyes Test used clinically to diagnose autism in adults. Theory of mind deficits inform social skills training for ASD.',
-      ethics: 'Participants with ASD gave informed consent; non-invasive; stimuli non-intrusive.',
+      nature_nurture: '<ul><li><strong>Supports NATURE</strong></li><li>Differences in theory of mind linked to biological/neurological differences in autism</li><li>Cognitive deficits appear genetically/neurologically based</li><li>HFA/AS adults show persistent difficulties despite typical/high intelligence</li><li>Suggests innate cognitive architecture differences</li><li>However, the COMPLETE picture includes nurture:<ul><li>Cognitive abilities can be developed through training</li><li>Environment affects how deficits are expressed</li></ul></li></ul>',
+      ind_sit: '<ul><li><strong>Individual differences</strong>—intrinsic cognitive differences in reading mental states</li><li>Not situational pressures</li><li>HFA/AS adults consistently performed worse across situations</li><li>Suggests stable individual cognitive trait differences</li><li>Female advantage in empathy may also be individual difference</li><li>Cognitive ability to read others is dispositional, not situational</li></ul>',
+      applications: '<ul><li><strong>Eyes Test used clinically</strong> to:<ul><li>Diagnose autism in adults</li><li>Screen for theory of mind deficits</li><li>Assess social cognition in mental health conditions</li></ul></li><li>Theory of mind deficits inform <strong>social skills training</strong> for ASD</li><li>Used in research on:<ul><li>Schizophrenia and other mental health conditions</li><li>Eating disorders</li><li>Depression and anxiety</li></ul></li><li>Can be used to assess social cognitive abilities in workplace settings</li><li>Informs intervention design for individuals struggling with social interaction</li></ul>',
+      ethics: '<p><strong>Concerns:</strong></p><ul><li>Possible psychological harm to participants with HFA/AS</li><li>May not understand emotions shown in many sets of eyes</li><li>Could cause distress or embarrassment</li><li>Might leave with lowered self-esteem</li></ul><p><strong>Strengths:</strong></p><ul><li>Informed consent obtained from all participants</li><li>Low risk (eyes photographs only, no invasive procedures)</li><li>Tourette group ethically justified as control</li><li>No deception</li><li>Glossary of terms provided to support participants</li></ul>',
     },
     strengths: [
       { title: 'Multiple control groups', text: 'Neurotypical, students, Tourette—allows confident attribution of poor scores to autism specifically.' },
-      { title: 'Validated psychometric tools', text: 'Eyes Test & AQ have established reliability/validity, increasing measurement confidence.' },
+      { title: 'Validated psychometric tools', text: 'Eyes Test & AQ have established reliability/validity.' },
     ],
     weaknesses: [
       { title: 'Artificial stimuli', text: 'Isolated eyes photographs lack full face/real interaction context, reducing ecological validity.' },
-      { title: 'Small HFA/AS group, all male', text: 'N=15, all male. Results may not generalise to females or all autism forms.', data: 'N=15, all male; r=–0.53' },
+      { title: 'Small HFA/AS group, all male', text: 'N=15, all male. Results may not generalise to females.', data: 'N=15, all male; r=–0.53' },
     ]
   },
   {
     id: 'pozzulo', approach: 'cog', label: 'Cognitive',
     name: 'Pozzulo et al. (2010)', short: 'Children & Eyewitness Line-ups',
     cards: [
-      { q: 'What were Pozzulo et al.\'s aims?', a: 'Explore role of social & cognitive factors in children\'s face identification. Investigate whether children: (1) less able to recognise human faces than adults; (2) make more false positives in target-absent vs target-present; (3) perform differently for humans vs cartoon characters.' },
-      { q: 'Describe the video clips and cartoon characters.', a: 'Four clips: (1) Female cartoon—Dora speaking to audience, 6 sec with 2–3 sec face close-up. (2) Male cartoon—Diego putting on safety gloves, 6 sec with face close-up. (3) Female actor (22yo, Caucasian)—brushing hair. (4) Male actor (22yo, Caucasian)—putting on coat. All: colour, no sound, one character each.' },
-      { q: 'Describe line-up procedure and foil photos.', a: 'Each video paired with photo-array of four tightly cropped black-&-white headshots. Target-present: one photo was target (dressed differently from video), three similar-appearance foils. Target-absent: four foil photos with similar appearance. All headshots, black-&-white.' },
-      { q: 'Sample details for Pozzulo et al.', a: 'Children: 59 aged 4–7 (21F, 38M; mean 4.98, SD 0.82) from three private schools, Eastern Ontario. Adults: 53 aged 17–30 (36F, 17M; mean 20.54, SD 3.34) from psychology participant pool. Between-subjects: each P saw either target-present or target-absent line-ups. Four videos randomised per P; line-up photo order randomised.' },
-      { q: 'Key results for target-present line-ups.', a: 'Children: 0.99 (cartoon) vs 0.23 (human). Adults: 0.95 (cartoon) vs 0.66 (human). Children & adults equally good at cartoon IDs. Adults significantly better at human faces (66% vs 23%).' },
-      { q: 'Key results for target-absent and false positives.', a: 'Children much higher false positive rate: 0.26 (human), 0.03 (cartoons). Adults: 0.03 (human), ~0 (cartoons). Children false negatives: 0.03 (human), 0.20 (cartoons)—smaller difference than false positives. Children\'s false positives driven by social factors (feeling obliged to choose) rather than pure cognitive inability.' },
+      { q: 'What were Pozzulo et al.\'s aims?', a: '<p>Explore role of social & cognitive factors in children\'s face identification. Investigate whether children:</p><ol><li>Are less able to recognise human faces than adults</li><li>Make more false positives in target-absent vs target-present line-ups</li><li>Perform differently for humans vs cartoon characters</li></ol>' },
+      { q: 'Describe the video clips and cartoon characters.', a: '<p><strong>Four clips (all 6 sec, no sound, colour):</strong></p><ol><li><strong>Female cartoon:</strong> Dora speaking to audience, 6 sec with 2-3 sec face close-up</li><li><strong>Male cartoon:</strong> Diego putting on safety gloves, 6 sec with face close-up</li><li><strong>Female actor:</strong> 22yo, Caucasian, brushing hair</li><li><strong>Male actor:</strong> 22yo, Caucasian, putting on coat</li></ol>' },
+      { q: 'Describe line-up procedure and foil photos.', a: '<ul><li>Each video paired with photo-array of <strong>four tightly cropped black-and-white headshots</strong></li><li><strong>Target-present:</strong> one photo was target (dressed differently from video), three similar-appearance foils</li><li><strong>Target-absent:</strong> four foil photos with similar appearance</li><li>All headshots were black-and-white</li><li>Foils chosen to be similar in appearance to target</li></ul>' },
+      { q: 'Sample details for Pozzulo et al.', a: '<p><strong>Children:</strong></p><ul><li>59 aged 4-7 (21F, 38M)</li><li>Mean age 4.98 (SD 0.82)</li><li>From three private schools in Eastern Ontario</li></ul><p><strong>Adults:</strong></p><ul><li>53 aged 17-30 (36F, 17M)</li><li>Mean age 20.54 (SD 3.34)</li><li>From psychology participant pool</li></ul><p><strong>Design:</strong></p><ul><li>Between-subjects: each P saw either target-present OR target-absent line-ups</li><li>Four videos randomised per participant</li><li>Line-up photo order randomised</li></ul>' },
+      { q: 'Key results for target-present line-ups.', a: '<p><strong>Children:</strong></p><ul><li>Cartoon: 0.99 accuracy</li><li>Human: 0.23 accuracy</li></ul><p><strong>Adults:</strong></p><ul><li>Cartoon: 0.95 accuracy</li><li>Human: 0.66 accuracy</li></ul><p><strong>Key conclusions:</strong></p><ul><li>Children & adults equally good at cartoon IDs</li><li>Adults significantly better at human faces (66% vs 23%)</li><li>Suggests children\'s deficit is for unfamiliar human faces specifically</li></ul>' },
+      { q: 'Key results for target-absent and false positives.', a: '<p><strong>Children false positive rates:</strong></p><ul><li>Human: 0.26 (much higher)</li><li>Cartoons: 0.03</li></ul><p><strong>Adults false positive rates:</strong></p><ul><li>Human: 0.03</li><li>Cartoons: ~0</li></ul><p><strong>Children false negatives:</strong></p><ul><li>Human: 0.03</li><li>Cartoons: 0.20</li></ul><p>Children\'s false positives driven by social factors (feeling obliged to choose) rather than pure cognitive inability.</p>' },
     ],
     method: 'Laboratory experiment; video observation task + photo-array identification',
-    sample: '59 children (21F, 38M, age 4–7); 53 adults (36F, 17M, age 17–30); Canadian schools/university; mostly Caucasian',
+    sample: '59 children (21F, 38M, age 4–7); 53 adults (36F, 17M, age 17–30); Canadian schools/university',
     design: 'Between-subjects: target-present or target-absent. Within-subjects: cartoon vs human. IV: age, target presence, stimulus type. DV: identification accuracy, false positive/negative rates.',
     ethics: 'Children vulnerable: parental consent required; low-stress procedures; age-appropriate; no stressful stimuli',
-    validity: 'High internal (controlled lab); low ecological (children not real eyewitnesses; no genuine crime/emotion/memory consolidation)',
+    validity: 'High internal (controlled lab); low ecological (children not real eyewitnesses; no genuine crime/emotion)',
     issues: {
-      nature_nurture: 'Supports nurture/development: inferior human identification due to developmental cognitive limitations (immature face-processing systems) that mature with age/experience.',
-      ind_sit: 'Both: individual (developmental stage) & situational (social compliance pressure) drive false positives.',
-      applications: 'Children should not be eyewitnesses like adults. Specific protocols needed (e.g. cartoon-style familiar figures improve accuracy).',
-      ethics: 'Children vulnerable: parental consent required; low-stress design; age-appropriate stimuli.',
+      nature_nurture: '<ul><li><strong>Supports developmental (NURTURE)</strong></li><li>Inferior human identification due to developmental cognitive limitations</li><li>Face-processing systems mature with age/experience</li><li>Children\'s brains still developing the cognitive ability to encode faces</li><li>Suggests cognitive abilities develop through experience and learning</li><li>Adults\' superior performance comes from years of face-processing experience</li><li>Some natural maturation involved (nature) but experience plays key role (nurture)</li></ul>',
+      ind_sit: '<ul><li><strong>Both individual and situational factors</strong></li><li><strong>Individual:</strong> developmental stage of child affects cognitive ability</li><li><strong>Situational:</strong> social compliance pressure drives false positives</li><li>Children feel obliged to choose someone (situational)</li><li>This pressure exists particularly in target-absent conditions</li><li>Combination of cognitive limitations and social pressure produces high error rates</li><li>Shows complex interaction between age, ability, and situation</li></ul>',
+      applications: '<ul><li><strong>Forensic implications:</strong><ul><li>Children should not be eyewitnesses like adults</li><li>Specific protocols needed for child witnesses</li><li>Cartoon-style familiar figures improve accuracy</li></ul></li><li><strong>Police interview techniques:</strong><ul><li>Avoid making children feel they must choose</li><li>Explicit "not sure" or "person not present" options needed</li></ul></li><li><strong>Court considerations:</strong><ul><li>Child eyewitness testimony may be unreliable</li><li>Should be corroborated with other evidence</li></ul></li><li>Informed development of child-appropriate identification procedures</li></ul>',
+      ethics: '<p><strong>Strengths:</strong></p><ul><li><strong>No deception</strong>—participants informed they would be asked about videos afterwards</li><li>Told person "may or may not be in line-up"</li><li>Important because false memory studies often vulnerable to harm</li><li>Fully informed consent possible</li></ul><p><strong>Vulnerable participants protections:</strong></p><ul><li>Children vulnerable: parental consent required</li><li>Low-stress procedures used</li><li>Age-appropriate stimuli</li><li>No stressful or distressing content</li><li>Young children would not have understood line-up purpose without prior briefing</li></ul>',
     },
     strengths: [
       { title: 'Used familiar stimuli as control', text: 'Comparing cartoon IDs (familiar) with human IDs (unfamiliar) isolates whether errors are cognitive or social.' },
-      { title: 'Practical application', text: 'Directly addresses real-world issue—child eyewitness testimony—providing evidence-based guidance.' },
+      { title: 'Practical application', text: 'Directly addresses real-world issue—child eyewitness testimony.' },
     ],
     weaknesses: [
       { title: 'Artificial lab setting', text: 'Children did not witness real event before line-up; lacking stress, emotion, memory encoding of real crime.', data: 'Children false positive: 0.26 vs adults: 0.03' },
@@ -619,62 +761,62 @@ const STUDIES = [
     id: 'bandura', approach: 'lea', label: 'Learning',
     name: 'Bandura et al. (1961)', short: 'Bobo Doll & Aggression',
     cards: [
-      { q: 'What were the aims of Bandura et al.?', a: 'Investigate whether children imitate aggressive behaviour modelled by adult. Examine whether children imitate same-sex models more. Examine sex differences in aggression after viewing aggressive model.' },
-      { q: 'Describe the sample and experimental groups.', a: '72 children (36 boys, 36 girls) aged 3–5 from Stanford University nursery. Matched pairs on pre-rated aggression; randomly assigned. 8 experimental conditions + control: model sex (M/F) × behaviour (aggressive/non-aggressive). Male & female models in both conditions. High school male experimenter.' },
-      { q: 'Describe the model\'s aggressive behaviour.', a: 'After one minute quiet tinker toy play, model focused on Bobo doll nine minutes. Standard sequence repeated three times: (1) Laid doll on side, sat on it, punched nose. (2) Lifted, hit head with mallet. (3) Threw in air, kicked around room. With verbal aggression: "Sock him in nose", "Hit him down", "Throw him in air", "Kick him", "Pow".' },
-      { q: 'Describe test room environment and toys.', a: 'Bobo doll, mallet, two dart guns (novel aggressive toys), tea set, crayons/paper, ball, two dolls, three bears, toy vehicles, plastic farm animals (non-aggressive). All fixed positions. Child observed 20 min through one-way mirror. Behaviour recorded every 5 sec.' },
-      { q: 'Aggression arousal procedure.', a: 'Before test, all children in separate room with attractive toys: fire engine, train, fighter plane, cable car, spinning top, doll set. Told toys were theirs. Once engaged, experimenter announced toys were her very best, reserved for other children. Child removed in frustration state, priming for aggression.' },
-      { q: 'Key imitative physical aggression results.', a: 'Boys who watched aggressive male: 25.8. Girls who watched aggressive male: 7.2. Girls who watched aggressive female: 5.5. Boys who watched aggressive female: 12.4. Male model had greater overall effect. Boys imitated physical aggression more. Same-sex effects strongest.' },
-      { q: 'Key imitative verbal aggression results.', a: 'Girls who saw aggressive male: 2.0. Girls who saw aggressive female: 13.7. Boys who saw aggressive male: 12.7. Boys who saw aggressive female: 4.3. Girls slightly more likely to imitate verbal aggression (not significant). Female model more effective for girls.' },
-      { q: 'Non-aggressive model effects.', a: 'Exposure to non-aggressive model significantly inhibited mallet aggression, especially girls. Mallet aggression: non-aggressive 0.5 vs aggressive 18.0 (girls); 18.7 vs 28.8 (boys). Male non-aggressive model had strongest overall inhibitory effect.' },
+      { q: 'What were the aims of Bandura et al.?', a: '<ol><li>Investigate whether children imitate aggressive behaviour modelled by an adult</li><li>Examine whether children imitate same-sex models more than opposite-sex models</li><li>Examine sex differences in aggression after viewing aggressive model</li></ol>' },
+      { q: 'Describe the sample and experimental groups.', a: '<p><strong>Sample:</strong></p><ul><li>72 children (36 boys, 36 girls)</li><li>Aged 3-5 years</li><li>From Stanford University nursery</li><li>Matched pairs design on pre-rated aggression</li><li>Randomly assigned to conditions</li></ul><p><strong>Conditions (8 experimental + control):</strong></p><ul><li>Model sex (Male/Female) × Behaviour (aggressive/non-aggressive)</li><li>Male & female models in both conditions</li><li>High school male experimenter</li></ul>' },
+      { q: 'Describe the model\'s aggressive behaviour.', a: '<p><strong>Sequence (after one minute quiet tinker toy play, focused on Bobo for 9 minutes, repeated 3 times):</strong></p><ol><li>Laid Bobo on side, sat on it, punched nose</li><li>Lifted Bobo, hit head with mallet</li><li>Threw Bobo in air, kicked around room</li></ol><p><strong>Verbal aggression:</strong></p><ul><li>"Sock him in the nose"</li><li>"Hit him down"</li><li>"Throw him in the air"</li><li>"Kick him"</li><li>"Pow"</li></ul>' },
+      { q: 'Describe test room environment and toys.', a: '<p><strong>Aggressive toys:</strong></p><ul><li>Bobo doll</li><li>Mallet</li><li>Two dart guns</li></ul><p><strong>Non-aggressive toys:</strong></p><ul><li>Tea set</li><li>Crayons/paper</li><li>Ball</li><li>Two dolls</li><li>Three bears</li><li>Toy vehicles</li><li>Plastic farm animals</li></ul><p><strong>Observation:</strong></p><ul><li>All toys in fixed positions</li><li>Child observed for 20 minutes</li><li>Through one-way mirror</li><li>Behaviour recorded every 5 seconds</li></ul>' },
+      { q: 'Aggression arousal procedure.', a: '<p><strong>Before test:</strong></p><ul><li>All children placed in separate room with attractive toys:<ul><li>Fire engine</li><li>Train</li><li>Fighter plane</li><li>Cable car</li><li>Spinning top</li><li>Doll set</li></ul></li><li>Told the toys were theirs</li><li>Once engaged, experimenter announced toys were her "very best"</li><li>Said toys were reserved for other children</li><li>Child removed in frustration state, priming for aggression</li></ul>' },
+      { q: 'Key imitative physical aggression results.', a: '<p><strong>Results by condition:</strong></p><ul><li><strong>Boys + aggressive male model:</strong> 25.8</li><li><strong>Boys + aggressive female model:</strong> 12.4</li><li><strong>Girls + aggressive male model:</strong> 7.2</li><li><strong>Girls + aggressive female model:</strong> 5.5</li></ul><p><strong>Key conclusions:</strong></p><ul><li>Male model had greater overall effect</li><li>Boys imitated physical aggression more</li><li>Same-sex effects strongest</li></ul>' },
+      { q: 'Key imitative verbal aggression results.', a: '<ul><li>Girls who saw aggressive male: 2.0</li><li>Girls who saw aggressive female: 13.7</li><li>Boys who saw aggressive male: 12.7</li><li>Boys who saw aggressive female: 4.3</li><li>Girls slightly more likely to imitate verbal aggression (not significant)</li><li>Female model more effective for girls</li></ul>' },
+      { q: 'Non-aggressive model effects.', a: '<p><strong>Mallet aggression comparison:</strong></p><ul><li><strong>Girls:</strong> non-aggressive 0.5 vs aggressive 18.0</li><li><strong>Boys:</strong> non-aggressive 18.7 vs aggressive 28.8</li></ul><p><strong>Key findings:</strong></p><ul><li>Exposure to non-aggressive model significantly inhibited mallet aggression</li><li>Effect strongest for girls</li><li>Male non-aggressive model had strongest overall inhibitory effect</li></ul>' },
     ],
-    method: 'Laboratory experiment; observation via one-way mirror + behavioural checklist (recorded every 5 sec)',
+    method: 'Laboratory experiment; observation via one-way mirror + behavioural checklist',
     sample: '72 children (36M, 36F) aged 3–5; matched pairs on aggression; Stanford nursery; opportunity',
-    design: 'Matched pairs; 8 experimental + control conditions. IV: model sex (M/F) × behaviour (aggressive/non-aggressive). DV: imitative physical aggression, verbal aggression, mallet aggression, Bobo punches, non-imitative aggression, gun play.',
-    ethics: 'Major concerns: deliberate exposure to aggression without full child consent; frustration induction; no long-term follow-up; potential psychological harm. Would not pass modern standards.',
-    validity: 'High internal (controlled lab, standardised model); low ecological (Bobo designed to be hit ≠ real aggression; lab artificial)',
+    design: 'Matched pairs; 8 experimental + control conditions. IV: model sex (M/F) × behaviour (aggressive/non-aggressive). DV: imitative physical aggression, verbal aggression, mallet aggression.',
+    ethics: 'Major concerns: deliberate exposure to aggression without full child consent; frustration induction; no long-term follow-up; potential psychological harm.',
+    validity: 'High internal (controlled lab, standardised model); low ecological (Bobo designed to be hit ≠ real aggression)',
     issues: {
-      nature_nurture: 'Supports nurture: children learned aggression through observation (social learning), not biological predisposition. But boys more physically aggressive suggests nature element.',
-      ind_sit: 'Both: situational (exposure to aggressive model) & individual (sex of child/model affected imitation—boys with male models highest).',
-      applications: 'Led to research on media violence effects. Informed TV content ratings. Used in school aggression intervention design.',
-      ethics: 'Major concern: children deliberately exposed to aggression without full consent. No long-term debrief/follow-up. Would violate modern ethics.',
+      nature_nurture: '<ul><li><strong>Strongly supports NURTURE</strong>—children learned aggressive behaviour through observation</li><li>Demonstrates that environmental exposure to aggression leads to imitation</li><li>Social Learning Theory supported: behaviour is learned through observation</li><li><strong>However, evidence of NATURE too:</strong><ul><li>Boys consistently MORE physically aggressive than girls across all conditions</li><li>Same-sex models had strongest effects</li><li>Suggests biological sex-based component</li></ul></li><li>Bandura\'s research inspired by CAH (Congenital Adrenal Hyperplasia) studies:<ul><li>Girls exposed to higher prenatal androgens show preference for masculine-typed toys</li><li>Despite parental encouragement for feminine play</li><li>Supports biological influence</li></ul></li><li>Bobo study shows nurture (observation of models) is crucial for aggression expression</li></ul>',
+      ind_sit: '<ul><li><strong>Both individual AND situational factors</strong></li><li><strong>Situational:</strong> exposure to aggressive model determines imitation</li><li><strong>Individual:</strong> sex of child and model affected imitation patterns</li><li>Boys more aggressive across all conditions (individual difference)</li><li>Same-sex modelling effect strongest (interaction)</li><li>Aggression arousal (frustration) was situational manipulation</li><li>Random allocation controlled for individual differences in baseline aggression</li></ul>',
+      applications: '<ul><li><strong>Media violence research:</strong><ul><li>Led to extensive research on TV/film violence effects</li><li>Informed TV content ratings systems</li><li>Influenced parental guidance recommendations</li></ul></li><li><strong>Educational interventions:</strong><ul><li>Used in school aggression intervention design</li><li>Informed positive role modelling programmes</li><li>Anti-bullying initiatives based on observational learning</li></ul></li><li><strong>Parenting guidance:</strong><ul><li>Parents are powerful models for children</li><li>Behaviour modelling more effective than verbal instruction</li></ul></li><li>Foundation for Social Learning Theory</li></ul>',
+      ethics: '<p><strong>MAJOR ETHICAL CONCERNS:</strong></p><ul><li><strong>Deliberate exposure to aggression</strong> without fully informed child consent<ul><li>Children aged 3-5 cannot give truly informed consent</li><li>Parents consented but children may not have understood</li></ul></li><li><strong>Exposure to aggressive models</strong> designed to elicit imitation<ul><li>Intentional aggressive behaviour modelling</li><li>May cause psychological harm through habituation to aggression</li></ul></li><li><strong>Frustration induction:</strong><ul><li>All children frustrated by removing attractive toys</li><li>Causing distress to prime aggressive responses</li></ul></li><li><strong>No long-term follow-up:</strong><ul><li>Unclear whether aggressive behaviour persisted</li><li>Unknown lasting psychological impact</li></ul></li><li><strong>Non-reversible procedure:</strong><ul><li>Once exposed and imitated, cannot "undo" experience</li></ul></li></ul><p><strong>Modern ethics committees would likely REJECT this study</strong> by current standards, though it was considered low-risk in 1961.</p>',
     },
     strengths: [
-      { title: 'Controlled experimental design', text: 'Carefully matched participants, controlled setting, standardised model behaviour. Allows causal conclusions about observational learning.' },
-      { title: 'Detailed behavioural measurement', text: 'Six aggression categories measured via checklist & observation, providing rich quantifiable data.' },
+      { title: 'Controlled experimental design', text: 'Matched participants, controlled setting, standardised model behaviour. Allows causal conclusions.' },
+      { title: 'Detailed behavioural measurement', text: 'Six aggression categories measured via checklist & observation.' },
     ],
     weaknesses: [
-      { title: 'Low ecological validity', text: 'Bobo dolls designed to be hit; hitting may not generalise to real aggression toward people. Lab artificial; children may have understood as play.', data: 'Mean imitative physical aggression (aggressive M + boys): 25.8' },
-      { title: 'Serious ethical concerns', text: 'Children deliberately exposed to aggression; could not give informed consent; no long-term wellbeing follow-up.' },
+      { title: 'Low ecological validity', text: 'Bobo dolls designed to be hit; hitting may not generalise to real aggression toward people.', data: 'Mean imitative physical aggression: 25.8' },
+      { title: 'Serious ethical concerns', text: 'Children deliberately exposed to aggression; could not give informed consent.' },
     ]
   },
   {
     id: 'fagen', approach: 'lea', label: 'Learning',
     name: 'Fagen et al. (2014)', short: 'Elephant Trunk Wash Training',
     cards: [
-      { q: 'What was the aim and context of Fagen et al.?', a: 'Investigate whether positive reinforcement (operant conditioning) could train captive Asian elephants to cooperate with trunk wash—behaviour needed for TB management in zoos.' },
-      { q: 'Describe the sample and training setting.', a: '5 Asian elephants (4 juvenile, 1 older female) at zoo in Nepal. All zoo-environment. Training sessions ~12 min average. Behaviours videotaped for later coding.' },
-      { q: 'Describe the trunk wash behaviour sequence.', a: 'Full sequence broken into steps via shaping: (1) Trunk here/in hand (295 average offers to master). (2) Lower trunk into bucket (61 offers). (3) Blow into bucket (54 offers). (4) Trunk steady/hold still (variable difficulty). Success rate individual behaviours: 39% after 10 sessions → 89.3% after 35 sessions.' },
-      { q: 'Key results of training.', a: 'Four juveniles learned full trunk wash in 25–35 sessions (mean 12 min/session, ~367 min total). Elephant 5 (oldest) never learned full sequence—failed blowing & holding trunk. Individual: Elephant 2 = 25 sessions; Elephant 1 = 30; Elephants 3 & 4 = 35. Behaviours varied in difficulty.' },
-      { q: 'Reinforcement and motivation.', a: 'Positive reinforcement only—no punishment. Food rewards motivated participation. Training motivated by genuine health need (TB prevention). Captivity raises ethical questions.' },
+      { q: 'What was the aim and context of Fagen et al.?', a: '<ul><li>Investigate whether <strong>positive reinforcement (operant conditioning)</strong> could train captive Asian elephants to cooperate with trunk wash</li><li>Trunk washing is essential behaviour for TB management in zoos</li><li>Elephants in captivity at risk of tuberculosis</li><li>Need to safely test for TB without forced restraint</li></ul>' },
+      { q: 'Describe the sample and training setting.', a: '<p><strong>Sample:</strong></p><ul><li>5 Asian elephants</li><li>4 juveniles + 1 older female</li><li>Zoo in Nepal</li></ul><p><strong>Setting:</strong></p><ul><li>Zoo environment</li><li>Training sessions ~12 minutes average</li><li>Behaviours videotaped for later coding</li></ul>' },
+      { q: 'Describe the trunk wash behaviour sequence.', a: '<p><strong>Full sequence broken into steps via shaping:</strong></p><ol><li><strong>Trunk here/in hand:</strong> 295 average offers to master</li><li><strong>Lower trunk into bucket:</strong> 61 offers</li><li><strong>Blow into bucket:</strong> 54 offers</li><li><strong>Trunk steady/hold still:</strong> variable difficulty</li></ol><p><strong>Success rates:</strong></p><ul><li>39% accuracy after 10 sessions</li><li>89.3% accuracy after 35 sessions</li></ul>' },
+      { q: 'Key results of training.', a: '<p><strong>Training outcomes:</strong></p><ul><li>4 juveniles learned full trunk wash sequence</li><li>Range: 25-35 sessions to mastery</li><li>Mean: 12 min/session, ~367 min total</li><li>Elephant 5 (oldest) never learned full sequence</li><li>Failed at blowing & holding trunk steady</li></ul><p><strong>Individual results:</strong></p><ul><li>Elephant 2: 25 sessions (fastest)</li><li>Elephant 1: 30 sessions</li><li>Elephants 3 & 4: 35 sessions</li></ul>' },
+      { q: 'Reinforcement and motivation.', a: '<ul><li><strong>Positive reinforcement only</strong>—no punishment used</li><li>Food rewards motivated participation</li><li>Training motivated by genuine health need (TB prevention)</li><li>Captivity raises ethical questions about inherent welfare</li><li>Voluntary participation—elephants could disengage at any time</li><li>Demonstrates power of operant conditioning in animal welfare contexts</li></ul>' },
     ],
     method: 'Observation (behavioural checklist); applied operant conditioning; longitudinal case study',
     sample: '5 Asian elephants (4 juvenile, 1 older); zoo-based; single site in Nepal; non-human',
-    design: 'Longitudinal (25–35 sessions); no control group; success tracked over sessions. IV: training (positive reinforcement shaping). DV: trunk wash completion, individual behaviours learned, sessions to mastery.',
+    design: 'Longitudinal (25–35 sessions); no control group; success tracked over sessions. IV: training. DV: trunk wash completion, individual behaviours learned.',
     ethics: 'Positive reinforcement only; no aversive stimuli; genuine health benefit (TB prevention); captivity raises concerns',
     validity: 'High ecological (real zoo, real health need); no control group limits causal inference; small N (5)',
     issues: {
-      nature_nurture: 'Supports nurture: elephants learned novel behaviour entirely through environmental reinforcement. Older elephant\'s failure may reflect biological/age limitations (nature constraining nurture).',
-      ind_sit: 'Both: individual differences (age) & situational reinforcement schedule. Age & capacity interact with training.',
-      applications: 'Trunk washing now used in zoo/wildlife medicine for TB testing. Operant conditioning techniques applied across veterinary/zoo settings.',
-      ethics: 'Only positive reinforcement; no aversive. Motivated by health need. Captivity raises wider ethical questions.',
+      nature_nurture: '<ul><li><strong>Strongly supports NURTURE</strong></li><li>Elephants learned novel behaviour entirely through environmental reinforcement</li><li>No innate trunk-washing behaviour—entirely learned</li><li>Demonstrates power of operant conditioning</li><li>However, NATURE constraints visible:<ul><li>Older elephant\'s failure may reflect biological/age limitations</li><li>Maturation may affect learning capacity</li></ul></li><li>Shows nurture (training) can override natural reluctance</li><li>Behaviour shaping uses biological principles (food motivation) for learning</li></ul>',
+      ind_sit: '<ul><li><strong>Both individual and situational factors</strong></li><li><strong>Individual differences:</strong><ul><li>Age affected learning (juveniles vs older)</li><li>Different sessions to mastery (25-35)</li></ul></li><li><strong>Situational reinforcement schedule:</strong><ul><li>Positive reinforcement applied consistently</li><li>Food rewards as reinforcer</li><li>Shaping breaks complex behaviour into manageable steps</li></ul></li><li>Age & capacity interact with training methods</li><li>Same situation produces different outcomes for different individuals</li></ul>',
+      applications: '<ul><li><strong>Veterinary applications:</strong><ul><li>Trunk washing now used in zoo/wildlife medicine for TB testing</li><li>Reduces stress on animals during medical procedures</li><li>Improves welfare during health checks</li></ul></li><li><strong>Operant conditioning techniques applied:</strong><ul><li>Across veterinary settings</li><li>Zoo enrichment programmes</li><li>Service animal training</li><li>Wild animal rehabilitation</li></ul></li><li><strong>Conservation efforts:</strong><ul><li>Helps captive breeding programmes</li><li>Improves animal cooperation with conservation activities</li></ul></li><li>Demonstrates positive welfare improvements through learning principles</li></ul>',
+      ethics: '<p><strong>Strengths:</strong></p><ul><li><strong>Positive reinforcement only</strong>—no aversive stimuli</li><li>No punishment or coercion</li><li>Food rewards motivate participation voluntarily</li><li>Genuine health benefit (TB prevention) justifies research</li><li>Improves animal welfare overall</li><li>Animals can refuse to participate</li></ul><p><strong>Concerns:</strong></p><ul><li>Captivity raises wider ethical questions</li><li>Animals not in natural habitat</li><li>Question of whether benefits justify captivity</li><li>However, given they ARE captive, this method improves their care</li></ul>',
     },
     strengths: [
       { title: 'Real-world applied research', text: 'Direct practical application—elephants at TB risk trained to cooperate, improving animal welfare & veterinary care.' },
       { title: 'Detailed longitudinal tracking', text: 'Session-by-session success rates show learning curves & individual/behaviour comparisons.' },
     ],
     weaknesses: [
-      { title: 'Very small sample, no control', text: 'Only 5 elephants; no control. Cannot rule out maturation, habituation, or individual differences.', data: 'N=5; accuracy 39% session 10 → 89.3% session 35' },
+      { title: 'Very small sample, no control', text: 'Only 5 elephants; no control. Cannot rule out maturation, habituation, individual differences.', data: 'N=5; accuracy 39% session 10 → 89.3% session 35' },
       { title: 'Generalisability limited', text: 'One species, one zoo. May not generalise to wild elephants or other species.' },
     ]
   },
@@ -682,132 +824,129 @@ const STUDIES = [
     id: 'saavedra', approach: 'lea', label: 'Learning',
     name: 'Saavedra & Silverman (2002)', short: 'Button Phobia Treatment',
     cards: [
-      { q: 'What was the aim and case background?', a: 'Investigate origin & treatment of disgust-based button phobia in 8-year-old boy. At kindergarten, buttons fell on him from bowl while gluing them—distressing. Avoidance increased after this classical conditioning event. Unable to dress independently; schoolwork suffered.' },
-      { q: 'Describe the initial assessment.', a: 'ADIS-C/P (Anxiety Disorders Interview Schedule) semi-structured interview with boy & mother. Confirmed specific phobia diagnosis (marked persistent avoidance). Checked for trauma history (ruled out), OCD symptoms (ruled out—no intrusive thoughts/compulsions).' },
-      { q: 'Describe the disgust/fear hierarchy.', a: 'Boy & therapists created 11 button stimuli, ranked by distress (feelings thermometer 0–8). Least: large denim buttons (2/8). Most: small plastic buttons—coloured (8/8) & clear (8/8). Intermediate: clip-on denim (3), large plastic (4), medium plastic (5–6), hugging mother in button clothing (5–7).' },
-      { q: 'Describe the behavioural exposure treatment.', a: 'Four 50-min sessions (30 min alone, 20 min with mother). In vivo exposures: gradual face-to-face with buttons from hierarchy. If boy tolerated buttons, mother gave praise (positive reinforcement/contingency management). Progress tracked: initially couldn\'t tolerate small coloured buttons; later sessions, could approach them. Distress ratings showed temporary increases sessions 2–3 & 3–4 (expected with exposure) before declining.' },
-      { q: 'Describe the imagery and cognitive work.', a: 'Seven sessions of disgust-related imagery exposure. Therapists asked boy to describe buttons (look, feel, smell); imagine how he felt imagining them. Prompted to imagine different sizes, especially small ones (most distressing). Cognitive restructuring used to challenge automatic thoughts about buttons.' },
-      { q: 'Post-treatment outcomes.', a: 'Treatment successful: boy able to wear button-down shirt to school. Maintained ability over time. Case demonstrates disgust-based phobias can be treated via exposure + evaluative learning, supporting learning/behavioural framework.' },
+      { q: 'What was the aim and case background?', a: '<ul><li>Investigate origin & treatment of <strong>disgust-based button phobia</strong> in 8-year-old boy</li><li>Phobia originated at kindergarten</li><li>Buttons fell on him from bowl while gluing them—distressing event</li><li>Avoidance increased after this classical conditioning event</li><li>Unable to dress independently</li><li>Schoolwork suffered</li><li>Case demonstrates how phobias develop AND can be treated</li></ul>' },
+      { q: 'Describe the initial assessment.', a: '<ul><li><strong>ADIS-C/P</strong> (Anxiety Disorders Interview Schedule)</li><li>Semi-structured interview with boy & mother</li><li>Confirmed specific phobia diagnosis (marked persistent avoidance)</li><li>Checked for trauma history (ruled out)</li><li>Checked for OCD symptoms (ruled out—no intrusive thoughts/compulsions)</li><li>Provided clinical baseline before treatment</li></ul>' },
+      { q: 'Describe the disgust/fear hierarchy.', a: '<p><strong>11 button stimuli ranked by distress (feelings thermometer 0-8):</strong></p><p><strong>Least distressing:</strong></p><ul><li>Large denim buttons: 2/8</li></ul><p><strong>Intermediate:</strong></p><ul><li>Clip-on denim buttons: 3/8</li><li>Large plastic buttons: 4/8</li><li>Medium plastic buttons: 5-6/8</li><li>Hugging mother in button clothing: 5-7/8</li></ul><p><strong>Most distressing:</strong></p><ul><li>Small plastic buttons—coloured: 8/8</li><li>Small plastic buttons—clear: 8/8</li></ul>' },
+      { q: 'Describe the behavioural exposure treatment.', a: '<p><strong>Structure:</strong></p><ul><li>4 sessions of 50 minutes each</li><li>30 min alone with therapist + 20 min with mother</li></ul><p><strong>Methods:</strong></p><ul><li><strong>In vivo exposures:</strong> gradual face-to-face with buttons from hierarchy</li><li><strong>Contingency management:</strong> if boy tolerated buttons, mother gave praise (positive reinforcement)</li></ul><p><strong>Progress tracked:</strong></p><ul><li>Initially couldn\'t tolerate small coloured buttons</li><li>Later sessions: could approach them</li><li>Distress ratings showed temporary increases in sessions 2-3 & 3-4 (expected with exposure)</li><li>Then declined as adaptation occurred</li></ul>' },
+      { q: 'Describe the imagery and cognitive work.', a: '<p><strong>7 sessions of disgust-related imagery exposure:</strong></p><ul><li>Therapists asked boy to describe buttons (look, feel, smell)</li><li>Imagine how he felt imagining them</li><li>Prompted to imagine different sizes</li><li>Especially small ones (most distressing)</li></ul><p><strong>Cognitive restructuring:</strong></p><ul><li>Used to challenge automatic thoughts about buttons</li><li>Replaced fear-based thoughts with realistic ones</li><li>Helped boy understand buttons cannot harm him</li></ul>' },
+      { q: 'Post-treatment outcomes.', a: '<ul><li>Treatment <strong>successful</strong>: boy able to wear button-down shirt to school</li><li>Maintained ability over time</li><li>Demonstrates disgust-based phobias can be treated via:<ul><li>Exposure therapy</li><li>Evaluative learning</li><li>Cognitive restructuring</li></ul></li><li>Supports learning/behavioural framework</li><li>Shows acquired phobias can be unlearned through systematic intervention</li></ul>' },
     ],
     method: 'Single case study; qualitative + quantitative data (feelings thermometer, narrative progress)',
     sample: '1 participant: 8-year-old male; non-representative; idiographic; clinical case',
-    design: 'Single-case quasi-experimental; longitudinal across 11 sessions; pre–during–post tracking. IV: treatment. DV: approach behaviours, distress ratings, completion.',
-    ethics: 'Boy & parents consented; designed to reduce harm; temporary distress during exposure expected/justified; welfare primary throughout',
+    design: 'Single-case quasi-experimental; longitudinal across 11 sessions; pre–during–post tracking. IV: treatment. DV: approach behaviours, distress ratings.',
+    ethics: 'Boy & parents consented; designed to reduce harm; temporary distress during exposure expected/justified; welfare primary',
     validity: 'High ecological (real clinical case); extremely low generalisability (N=1); rich detail; cannot determine if exposure, cognitive work, or natural remission caused improvement',
     issues: {
-      nature_nurture: 'Strongly supports nurture: phobia acquired through specific environmental event. Treatment via re-learning supports environment\'s role in behaviour.',
-      ind_sit: 'Situational: phobia originated from specific event. Individual factors (disgust sensitivity) also played role in why not everyone develops phobia from this.',
-      applications: 'Treatment protocol (exposure + evaluative conditioning for disgust-based phobias) clinically relevant; informs other specific phobia treatment in children.',
-      ethics: 'Consent obtained from child & parent. Temporary distress during exposure expected & clinically justified. Welfare primary concern.',
+      nature_nurture: '<ul><li><strong>Strongly supports NURTURE</strong></li><li>Phobia acquired through specific environmental event (buttons falling on him)</li><li>Classical conditioning explanation: neutral stimulus (buttons) → fear response</li><li>Treatment via re-learning supports environment\'s role in behaviour</li><li>Shows phobias are LEARNED, not innate</li><li>Successful treatment via behavioural methods supports environmental causation</li><li>However, individual differences in disgust sensitivity (nature) may predispose people to develop phobias</li></ul>',
+      ind_sit: '<ul><li><strong>Both situational and individual factors</strong></li><li><strong>Situational origin:</strong> phobia originated from specific event at kindergarten</li><li><strong>Individual factors:</strong><ul><li>Disgust sensitivity played role</li><li>Why not everyone develops phobia from similar events</li><li>Personal threshold for fear/disgust responses</li></ul></li><li>Some individuals more vulnerable to phobia development</li><li>Combination of unfortunate situation + individual sensitivity creates phobia</li></ul>',
+      applications: '<ul><li><strong>Clinical treatment protocol:</strong><ul><li>Exposure therapy widely used for specific phobias</li><li>Evaluative conditioning for disgust-based phobias</li><li>Systematic desensitisation effective</li></ul></li><li><strong>Combined approaches work best:</strong><ul><li>In vivo exposure + cognitive restructuring</li><li>Imagery-based exposure</li><li>Family involvement (mother\'s role)</li></ul></li><li><strong>Other phobia applications:</strong><ul><li>Animal phobias</li><li>Social phobias</li><li>Specific situational phobias</li></ul></li><li>Demonstrates importance of distinguishing fear vs disgust-based phobias</li></ul>',
+      ethics: '<p><strong>Strengths:</strong></p><ul><li>Boy & parents <strong>consented</strong> to treatment</li><li>Designed to reduce harm and improve quality of life</li><li>Welfare primary concern throughout</li><li>Therapeutic benefits clearly outweigh costs</li><li>Mother present for support</li></ul><p><strong>Considerations:</strong></p><ul><li>Temporary distress during exposure expected and justified</li><li>Necessary for therapeutic progress</li><li>Distress ratings monitored carefully</li><li>Treatment paced based on boy\'s tolerance</li><li>Could withdraw at any time</li></ul>',
     },
     strengths: [
-      { title: 'Rich qualitative and quantitative data', text: 'Case study gathered detailed data over time using feelings thermometer (quantitative) & interviews (qualitative), providing full picture.' },
-      { title: 'Direct clinical application', text: 'Treatment successful—boy wore button shirt to school. Demonstrates real-world value of behaviourist treatment.' },
+      { title: 'Rich qualitative and quantitative data', text: 'Case study gathered detailed data over time using feelings thermometer & interviews.' },
+      { title: 'Direct clinical application', text: 'Treatment successful—boy wore button shirt to school. Real-world value.' },
     ],
     weaknesses: [
-      { title: 'N=1: no generalisability', text: 'Single case cannot generalise to all button phobias or other children/phobias. Idiographic only.', data: 'N=1; 8-year-old male' },
-      { title: 'No control condition', text: 'Without control, impossible to know if phobia would remit naturally or if different treatment equally effective.' },
+      { title: 'N=1: no generalisability', text: 'Single case cannot generalise to all button phobias or other children/phobias.', data: 'N=1; 8-year-old male' },
+      { title: 'No control condition', text: 'Without control, impossible to know if phobia would remit naturally.' },
     ]
   },
   {
     id: 'milgram', approach: 'soc', label: 'Social',
     name: 'Milgram (1963)', short: 'Obedience to Authority',
     cards: [
-      { q: 'What was Milgram\'s aim?', a: 'Investigate the level of obedience when an authority figure orders a person to administer physical punishment (electric shocks) to a stranger.' },
-      { q: 'Describe the shock machine design and labels.', a: 'Shock machine carefully designed to look realistic. Shocks 15V–450V in 15V increments (30 levels). Labels: "SLIGHT SHOCK" (15V), "MODERATE SHOCK" (75V), "STRONG SHOCK" (135V), "VERY STRONG SHOCK" (195V), "INTENSE SHOCK" (255V), "EXTREME INTENSITY SHOCK" (315V), "DANGER—SEVERE SHOCK" (375V), "XXX" (435V, 450V). Incremental increases encouraged continued obedience. Labels exaggerated danger perception.' },
-      { q: 'Describe the participant roles and procedure.', a: '40 male volunteers aged 20–50 from New Haven USA; varied occupations/education; volunteer sample via newspaper advert & direct mail for "study on memory and learning" at Yale. Paid $4.50 (kept regardless). Roles: participant (teacher) gave shocks to confederate (learner) for wrong answers. Male high school teacher played experimenter (authority, grey lab coat). Participant announced voltage aloud before each shock. No genuine shocks—learner (actor) pretended.' },
-      { q: 'Describe the learner confederate\'s responses.', a: 'Pre-recorded responses at each voltage: 75V = grunt. 120V = "Ugh, that\'s painful." 150V = "Ugh! Experimenter, that\'s all... get me out of here. I told you I had heart trouble..." 270V = agonised scream. 300V+ = refused to answer, agonised screams. Escalating distress conveyed through vocal cues. Participants heard through walls, not visible.' },
-      { q: 'Describe the four verbal prods by experimenter.', a: 'If participant refused to continue, experimenter gave successive prods: (1) "Please continue." (2) "The experiment requires that you continue." (3) "It is absolutely essential that you continue." (4) "You have no choice, you must continue." Delivered in order; if still refused after Prod 4, experiment terminated. Prods created illusion of lack of choice, increasing obedience.' },
-      { q: 'Key quantitative results.', a: '26/40 (65%) gave maximum 450V. All 40 went to 300V (when learner pounded wall). At 300V, 5 refused. 14 showed nervous laughter/smiling. 3 had full seizures. Results contradicted expectations—predicted 1–2% obedience; actually 65%.' },
-      { q: 'Key qualitative observations.', a: 'Extreme tension: sweating, trembling, lip-biting, nail-digging, groaning, stuttering. 14 participants showed nervous laughter (stress response). 3 experienced full seizures. Many showed genuine conflict between personal morality & obedience to authority.' },
+      { q: 'What was Milgram\'s aim?', a: '<ul><li>Investigate the level of obedience when an authority figure orders a person to administer physical punishment (electric shocks) to a stranger</li><li>Test whether ordinary people would obey orders to harm others</li><li>Inspired by Holocaust atrocities and Nuremberg trials</li><li>Examine whether "Germans are different" hypothesis was true</li></ul>' },
+      { q: 'Describe the shock machine design and labels.', a: '<p><strong>Machine details:</strong></p><ul><li>Carefully designed to look realistic</li><li>30 levels: 15V to 450V in 15V increments</li></ul><p><strong>Labels (escalating):</strong></p><ul><li>15V: SLIGHT SHOCK</li><li>75V: MODERATE SHOCK</li><li>135V: STRONG SHOCK</li><li>195V: VERY STRONG SHOCK</li><li>255V: INTENSE SHOCK</li><li>315V: EXTREME INTENSITY SHOCK</li><li>375V: DANGER—SEVERE SHOCK</li><li>435V & 450V: XXX</li></ul><p><strong>Effect:</strong></p><ul><li>Incremental increases encouraged continued obedience</li><li>Labels exaggerated danger perception</li></ul>' },
+      { q: 'Describe the participant roles and procedure.', a: '<p><strong>Sample:</strong></p><ul><li>40 male volunteers aged 20-50</li><li>From New Haven, USA</li><li>Volunteer sample via newspaper advert & direct mail</li><li>Study advertised as on "memory and learning" at Yale</li><li>Paid $4.50 (kept regardless)</li></ul><p><strong>Roles:</strong></p><ul><li><strong>Participant (teacher):</strong> gave shocks to confederate (learner) for wrong answers</li><li><strong>Experimenter (authority):</strong> male high school teacher in grey lab coat</li><li><strong>Learner (confederate):</strong> actor who pretended to receive shocks</li></ul><p><strong>Setup:</strong></p><ul><li>Participant announced voltage aloud before each shock</li><li>No genuine shocks—learner pretended</li></ul>' },
+      { q: 'Describe the learner confederate\'s responses.', a: '<p><strong>Pre-recorded responses at each voltage:</strong></p><ul><li><strong>75V:</strong> grunt</li><li><strong>120V:</strong> "Ugh, that\'s painful."</li><li><strong>150V:</strong> "Ugh! Experimenter, that\'s all... get me out of here. I told you I had heart trouble..."</li><li><strong>270V:</strong> agonised scream</li><li><strong>300V+:</strong> refused to answer, agonised screams</li></ul><p><strong>Communication:</strong></p><ul><li>Escalating distress conveyed through vocal cues</li><li>Participants heard through walls, not visible</li></ul>' },
+      { q: 'Describe the four verbal prods by experimenter.', a: '<p><strong>If participant refused to continue, experimenter gave successive prods:</strong></p><ol><li>"Please continue."</li><li>"The experiment requires that you continue."</li><li>"It is absolutely essential that you continue."</li><li>"You have no choice, you must continue."</li></ol><p><strong>Important details:</strong></p><ul><li>Delivered in order</li><li>If still refused after Prod 4, experiment terminated</li><li>Prods created illusion of lack of choice</li><li>Increased obedience by removing perceived autonomy</li></ul>' },
+      { q: 'Key quantitative results.', a: '<ul><li><strong>26/40 (65%)</strong> gave maximum 450V</li><li>All 40 went to 300V (when learner pounded wall)</li><li>At 300V, 5 refused</li><li>14 showed nervous laughter/smiling</li><li>3 had full seizures</li><li><strong>Predicted 1-2% obedience; actually 65%</strong></li><li>Results contradicted all expert and lay predictions</li></ul>' },
+      { q: 'Key qualitative observations.', a: '<p><strong>Extreme tension observed:</strong></p><ul><li>Sweating</li><li>Trembling</li><li>Lip-biting</li><li>Nail-digging</li><li>Groaning</li><li>Stuttering</li></ul><p><strong>Other behaviours:</strong></p><ul><li>14 participants showed nervous laughter (stress response)</li><li>3 experienced full seizures</li><li>Many showed genuine conflict between personal morality & obedience to authority</li><li>Participants visibly distressed but continued obeying</li></ul>' },
     ],
     method: 'Laboratory study; observation via one-way mirror; participant debriefing interviews',
-    sample: '40 males aged 20–50; volunteer sample via advert; varied occupations; all New Haven USA; no female participants (androcentrism)',
-    design: 'No independent variable manipulated; DV = maximum voltage. Single-condition study (only one authority condition).',
-    ethics: 'Major violations: severe deception (fake shocks, fake distress); participants experienced extreme distress (3 seizures); not genuinely free to withdraw (prods implied must continue); incomplete debriefing. However, 84% "glad to have participated" in follow-up.',
-    validity: 'Low ecological (Yale lab setting enhanced authority; fake shocks ≠ real harm); high internal (controlled procedure, standardised prods)',
+    sample: '40 males aged 20–50; volunteer sample via advert; varied occupations; all New Haven USA; no female participants',
+    design: 'No independent variable manipulated; DV = maximum voltage. Single-condition study.',
+    ethics: 'Major violations: severe deception (fake shocks, fake distress); extreme distress (3 seizures); not genuinely free to withdraw.',
+    validity: 'Low ecological (Yale lab setting enhanced authority; fake shocks ≠ real harm); high internal (controlled procedure)',
     issues: {
-      nature_nurture: 'Supports situational (nurture): ordinary people became obedient due to social situation, not innate aggression/personality. Contradicts "Germans are different" hypothesis.',
-      ind_sit: 'Strongly situational: authority figure in lab coat at prestigious university + incremental commitment caused obedience—not individual disposition.',
-      applications: 'Understanding obedience informs training in professional hierarchies (military, medicine, business) to resist unethical authority. Used in whistleblowing policy design & ethics training.',
-      ethics: 'Severe deception; no genuine withdrawal option; extreme distress (seizures); follow-up showed 84% glad participated, but modern ethics would prohibit.',
+      nature_nurture: '<ul><li><strong>Supports situational (NURTURE)</strong></li><li>Ordinary people became obedient due to social situation, not innate aggression</li><li>Contradicts "Germans are different" hypothesis</li><li>Shows obedience is universal human tendency</li><li>Social situation can override personal morality</li><li>Hardwired to learn how to behave in social situations</li><li>Innate interest in other people encourages us to use their behaviour as a guide</li><li>Linked to evolution and natural selection</li><li>However, cultural differences exist:<ul><li>Some cultures tolerate independent behaviour more than others</li><li>Both nature and nurture interact</li></ul></li></ul>',
+      ind_sit: '<ul><li><strong>STRONGLY SITUATIONAL</strong></li><li>Authority figure + lab setting + incremental commitment caused obedience</li><li>NOT individual disposition</li><li><strong>Situational factors:</strong><ul><li>Place within social hierarchy</li><li>Whether they are dominant or subordinate</li><li>Leader or follower</li></ul></li><li><strong>However, individual factors play role:</strong><ul><li>Some refused at lower voltages</li><li>Some showed extreme distress</li><li>Dispositional factors create individual differences in responses</li></ul></li><li>Demonstrates situations have powerful effects on behaviour</li></ul>',
+      applications: '<ul><li><strong>Professional training:</strong><ul><li>Public and private sector jobs (hospitals, schools)</li><li>Military and aviation industry</li><li>Whistleblowing policies</li><li>Ethics training in corporate settings</li></ul></li><li><strong>Understanding atrocities:</strong><ul><li>Holocaust and other historical events</li><li>Modern human rights violations</li><li>Cult dynamics</li></ul></li><li><strong>Resistance training:</strong><ul><li>Helps people identify illegitimate authority</li><li>Empowers refusal of unethical orders</li><li>Supports moral courage development</li></ul></li><li>Foundational for understanding obedience in real-world contexts</li></ul>',
+      ethics: '<p><strong>MAJOR ETHICAL VIOLATIONS:</strong></p><ul><li><strong>Severe deception:</strong><ul><li>Participants deceived about shocks being real</li><li>Fake shocks and confederate\'s distress</li><li>Cover story about "memory and learning" study</li></ul></li><li><strong>Inability to withdraw:</strong><ul><li>Prods implied participants "must continue"</li><li>"You have no choice" removed genuine freedom to withdraw</li><li>Despite being told they could leave</li></ul></li><li><strong>Physical/psychological harm:</strong><ul><li>3 participants experienced full seizures</li><li>Extreme distress observed (sweating, trembling, groaning)</li><li>14 showed nervous laughter indicating stress</li></ul></li><li><strong>Inadequate debrief:</strong><ul><li>Could not undo knowledge they administered shocks they believed were real</li><li>Long-term psychological effects unknown</li></ul></li></ul><p><strong>Mitigating factor:</strong></p><ul><li>84% reported being "glad to have participated" in follow-up survey</li></ul><p><strong>By modern standards: study would NOT pass ethics review.</strong></p>',
     },
     strengths: [
-      { title: 'High internal validity', text: 'Tight control: identical prods, standardised shock machine, all participants heard same responses. Reliable, replicable findings.' },
-      { title: 'Rich mixed-methods data', text: 'Both quantitative (voltage levels, obedience rates) & qualitative (behavioural observations, interviews) provided convergent evidence.' },
+      { title: 'High internal validity', text: 'Identical prods, standardised shock machine, all participants heard same responses. Reliable, replicable.' },
+      { title: 'Rich mixed-methods data', text: 'Both quantitative (voltage levels, obedience rates) & qualitative (observations, interviews).' },
     ],
     weaknesses: [
-      { title: 'Major ethical violations', text: 'Deception, extreme distress (3 seizures), not genuinely free to withdraw. Would not pass modern ethics review.', data: '65% gave 450V; 3 seizures' },
-      { title: 'Low ecological validity & sample bias', text: 'Only males; only New Haven; Yale authority credibility not representative. May overestimate obedience in other contexts.' },
+      { title: 'Major ethical violations', text: 'Deception, extreme distress (3 seizures), not genuinely free to withdraw.', data: '65% gave 450V; 3 seizures' },
+      { title: 'Low ecological validity & sample bias', text: 'Only males; only New Haven; Yale authority credibility not representative.' },
     ]
   },
   {
     id: 'perry', approach: 'soc', label: 'Social',
     name: 'Perry et al. (2015)', short: 'Oxytocin & Personal Space',
     cards: [
-      { q: 'What was Perry et al.\'s research question?', a: 'Investigate how oxytocin (social bonding hormone) affects preferred interpersonal distance for individuals scoring high or low on empathy.' },
-      { q: 'Describe the design and procedure of Perry et al.', a: 'Laboratory experiment; double-blind, repeated measures design. Participants completed two sessions one week apart. Half completed Experiment 1 first, half Experiment 2 first (counterbalanced). Participants were male undergraduates aged 19–32 from University of Haifa. Each session: participants self-administered intranasal oxytocin (24 IU) or saline placebo to each nostril in presence of experimenter. After 45 minutes waiting (to allow oxytocin to stabilise), participants completed two experiments measuring interpersonal distance preferences.' },
-      { q: 'Describe Experiment 1 in Perry et al.', a: 'Computerised Comfortable Interpersonal Distance (CID) Scale used. Participants viewed circular room with stick figure (themselves) and protagonist figure (stranger, friend, authority figure, or ball) approaching from one of eight doors over 3 seconds. Participants pressed spacebar when protagonist reached their "comfortable distance" limit. 96 trials: 4 protagonists × 3 repetitions × 8 door locations. Interpersonal distance calculated as percentage of total room distance. Repeated measures: all participants experienced both oxytocin and placebo conditions.' },
-      { q: 'Describe Experiment 2 in Perry et al.', a: 'Room choice task. Participants shown 84 pairs of images of rooms with chairs and furniture at varying distances (20–140 cm) and angles (0°, 45°, 90°). Each pair shown for 2 seconds with 0.5 second fixation between pairs. Participants chose preferred room. 168 trials (84 pairs × 2 repetitions). Measured: preferred distance between chairs, angle of chairs, distance between table and plant, angle of furniture. Repeated measures: all participants experienced both oxytocin and placebo.' },
-      { q: 'Key results for Perry et al. high empathy group.', a: 'High empathy + oxytocin: significantly decreased preferred interpersonal distance compared to placebo. In Experiment 1: more pronounced with non-threatening figures (ball) than threatening figures (stranger, authority). In Experiment 2: chose closer chair distances with oxytocin (~78 cm) vs placebo (~80 cm). Effect only observed in highly empathic individuals.' },
-      { q: 'Key results for Perry et al. low empathy group.', a: 'Low empathy + oxytocin: significantly increased preferred interpersonal distance compared to placebo. Opposite effect to high empathy group. In Experiment 1: oxytocin increased distance preference. In Experiment 2: chose farther chair distances with oxytocin (~81 cm) vs placebo (~79 cm). No significant effect on furniture-plant distances.' },
-      { q: 'Why did Perry et al. use a repeated measures design?', a: 'Repeated measures allowed each participant to experience both oxytocin and placebo conditions, eliminating individual differences in baseline empathy levels or interpersonal distance preferences. This design controls for participant variables and increases statistical power, making it easier to detect genuine effects of oxytocin. Counterbalancing (half Exp 1 first, half Exp 2 first) controlled for order effects.' },
+      { q: 'What was Perry et al.\'s research question?', a: '<ul><li>Investigate how <strong>oxytocin (social bonding hormone)</strong> affects preferred interpersonal distance</li><li>Examine whether effects differ for individuals scoring high or low on empathy</li><li>Challenge view that oxytocin universally promotes prosocial behaviour</li><li>Test Social Salience Hypothesis</li></ul>' },
+      { q: 'Describe the design and procedure of Perry et al.', a: '<p><strong>Design:</strong></p><ul><li>Laboratory experiment</li><li>Double-blind, repeated measures</li><li>Two sessions one week apart</li><li>Counterbalanced (half completed Exp 1 first, half Exp 2 first)</li></ul><p><strong>Sample:</strong></p><ul><li>Male undergraduates aged 19-32</li><li>From University of Haifa</li></ul><p><strong>Procedure:</strong></p><ul><li>Self-administered intranasal oxytocin (24 IU) or saline placebo</li><li>To each nostril in presence of experimenter</li><li>Wait 45 minutes for oxytocin to stabilise</li><li>Then completed two experiments</li></ul>' },
+      { q: 'Describe Experiment 1 in Perry et al.', a: '<p><strong>Comfortable Interpersonal Distance (CID) Scale:</strong></p><ul><li>Computerised task</li><li>Circular room with stick figure (themselves)</li><li>Protagonist figure approached from one of eight doors</li><li>Approach over 3 seconds</li></ul><p><strong>Protagonists tested:</strong></p><ul><li>Stranger</li><li>Friend</li><li>Authority figure</li><li>Ball</li></ul><p><strong>Task:</strong></p><ul><li>Pressed spacebar at "comfortable distance"</li><li>96 trials: 4 protagonists × 3 repetitions × 8 doors</li><li>Distance calculated as percentage of total room distance</li></ul>' },
+      { q: 'Describe Experiment 2 in Perry et al.', a: '<p><strong>Room choice task:</strong></p><ul><li>84 pairs of images of rooms</li><li>Chairs and furniture at varying distances (20-140 cm)</li><li>Various angles (0°, 45°, 90°)</li><li>Each pair shown for 2 seconds</li><li>0.5 second fixation between pairs</li><li>168 trials total (84 pairs × 2 repetitions)</li></ul><p><strong>Measured:</strong></p><ul><li>Preferred distance between chairs</li><li>Angle of chairs</li><li>Distance between table and plant</li><li>Angle of furniture</li></ul>' },
+      { q: 'Key results for Perry et al. high empathy group.', a: '<ul><li><strong>High empathy + oxytocin:</strong> significantly DECREASED preferred interpersonal distance</li><li>Compared to placebo condition</li></ul><p><strong>Experiment 1:</strong></p><ul><li>More pronounced effect with non-threatening figures (ball)</li><li>Less pronounced with threatening figures (stranger, authority)</li></ul><p><strong>Experiment 2:</strong></p><ul><li>Chose closer chair distances with oxytocin (~78 cm)</li><li>Vs placebo (~80 cm)</li><li>Effect only observed in highly empathic individuals</li></ul>' },
+      { q: 'Key results for Perry et al. low empathy group.', a: '<ul><li><strong>Low empathy + oxytocin:</strong> significantly INCREASED preferred interpersonal distance</li><li>OPPOSITE effect to high empathy group</li></ul><p><strong>Experiment 1:</strong></p><ul><li>Oxytocin increased distance preference</li></ul><p><strong>Experiment 2:</strong></p><ul><li>Chose farther chair distances with oxytocin (~81 cm)</li><li>Vs placebo (~79 cm)</li><li>No significant effect on furniture-plant distances</li></ul>' },
     ],
-    method: 'Laboratory experiment; double-blind; CID (Comfortable Interpersonal Distance) computerised task; questionnaire',
-    sample: 'Male undergraduates aged 19–32 from University of Haifa; volunteer sample; no psychiatric/neurological disorders; normal vision; N unspecified (multiple experiments with similar samples); all-male sample limits generalisability to females',
-    design: 'Repeated measures (oxytocin & saline, counterbalanced across two sessions one week apart). Within-subjects: each participant experienced both oxytocin and placebo. Mixed design: independent measures for empathy level (high/low), repeated measures for oxytocin condition. IV 1: oxytocin (24 IU nasal) vs saline placebo. IV 2: empathy level (high≥40, low≤33 on IRI scale). Experiment 1 IV 3: protagonist type (stranger, friend, authority, ball). Experiment 2 IV 3: room furniture configurations. DV: interpersonal distance (Exp 1: percentage of room distance; Exp 2: chair distance in cm, angles in degrees).',
-    ethics: 'Administering hormone is invasive; informed consent obtained; low health risk (naturally occurring, nasal doses); no lasting effects',
-    validity: 'High internal validity: lab setting controls variables; double-blind procedure eliminates experimenter bias; repeated measures eliminates participant variables; standardised CID and room choice procedures ensure consistency. Low ecological validity: computerised animation and room photographs do not reflect real-world social interactions; lacks multimodal social cues (body language, tone, full faces). Sample size and all-male composition limits population validity.',
+    method: 'Laboratory experiment; double-blind; CID computerised task + room choice; questionnaire',
+    sample: 'Male undergraduates aged 19–32 from University of Haifa; volunteer sample; no psychiatric/neurological disorders; normal vision',
+    design: 'Repeated measures (oxytocin & saline, counterbalanced). IV 1: oxytocin (24 IU nasal) vs saline. IV 2: empathy (high≥40, low≤33 on IRI). IV 3 (Exp 1): protagonist type (stranger, friend, authority, ball). DV: interpersonal distance.',
+    ethics: 'Administering hormone invasive; participants fully informed; oxytocin naturally occurring, nasal doses low-risk; no lasting effects',
+    validity: 'High internal (double-blind, controlled); low ecological (computer screen ≠ real distance; missing body language/multimodal cues)',
     issues: {
-      nature_nurture: 'Supports both: oxytocin is biological but effect moderated by empathy (shaped by nature & nurture). Shows interaction between biology & social experience.',
-      ind_sit: 'Individual (empathy) moderates oxytocin effect. High empathy moved closer; low empathy moved further—same stimulus, opposite effects.',
-      applications: 'Oxytocin research explored for social anxiety disorder & autism spectrum conditions where interpersonal distance & empathy atypical.',
-      ethics: 'Administering hormone invasive; participants fully informed; oxytocin naturally occurring, nasal doses low-risk; no lasting effects.',
+      nature_nurture: '<ul><li><strong>Supports BOTH nature and nurture</strong></li><li><strong>Nature:</strong> Oxytocin is biological hormone with measurable effects on behaviour</li><li>We are <strong>hardwired</strong> to learn how to behave in social situations</li><li>Innate interest in other people that encourages us to examine others\' behaviour</li><li>Linked to evolution and natural selection</li><li><strong>Nurture:</strong> Effect moderated by empathy (shaped by experience)</li><li>Cultural differences in social behaviour exist:<ul><li>Despite hardwired social tendencies</li><li>Some cultures tolerate and reinforce independent behaviour more than others</li></ul></li><li>Demonstrates interaction: biological hormone meets individual differences shaped by experience</li></ul>',
+      ind_sit: '<ul><li><strong>Strong individual differences moderate situational effects</strong></li><li>Same biological stimulus (oxytocin) → opposite effects depending on empathy</li><li><strong>High empathy individuals:</strong> oxytocin decreased distance preference</li><li><strong>Low empathy individuals:</strong> oxytocin increased distance preference</li><li>Individual factors (empathy level) moderate situational responses</li><li>Neither alone explains the results</li><li>Interaction is crucial—biological situation × individual disposition</li><li>Challenges simple stimulus-response models</li></ul>',
+      applications: '<ul><li><strong>Important clinical implications:</strong><ul><li>Oxytocin administration may NOT help individuals with social deficits</li><li>Especially autism spectrum disorders</li></ul></li><li><strong>Previous research suggested oxytocin might be helpful</strong> (e.g. Hollander et al., 2007)</li><li>Perry et al. found:<ul><li>Oxytocin to low-empathy individuals slightly INCREASED preferred distance</li><li>Opposite of expected effect</li></ul></li><li><strong>Clinical implications:</strong><ul><li>Oxytocin may not be suitable treatment for males with social disorders</li><li>May actually strengthen social biases rather than reduce them</li></ul></li><li>Study needs replication with females</li><li>Challenges earlier belief that oxytocin universally promotes prosocial behaviour</li></ul>',
+      ethics: '<p><strong>Hormone administration considerations:</strong></p><ul><li>Administering hormone is invasive procedure</li><li>Participants fully informed about procedure</li><li>Oxytocin is naturally occurring</li><li>Nasal doses low-risk</li><li>No lasting effects</li></ul><p><strong>Key ethical issue (Experiment 2):</strong></p><ul><li><strong>Deception about follow-up:</strong></li><li>Told they would discuss personal topics with another participant in next session</li><li>This meeting did NOT actually occur</li><li>May have caused anxiety upon learning it was false</li></ul><p><strong>Strengths:</strong></p><ul><li>Double-blind design protected research integrity</li><li>Neither participant nor experimenter knew condition</li><li>Careful informed consent procedures</li></ul>',
     },
     strengths: [
-      { title: 'Double-blind repeated measures design', text: 'Neither participant nor experimenter knew condition (oxytocin/placebo). Repeated measures within same participants controls for individual differences. Eliminates experimenter bias, demand characteristics, and participant variables—increases internal validity significantly.' },
-      { title: 'Precise objective measurement', text: 'CID computerised task and room choice methodology provide quantitative, objective data on interpersonal distance (percentages, centimetres, angles). Standardised procedure ensures consistency across participants and trials, improving reliability and replicability.' },
-      { title: 'Two complementary experiments', text: 'Experiment 1 (animation approach) and Experiment 2 (room choice with furniture) measure the same construct (interpersonal distance) using different methods. Convergent findings increase confidence in oxytocin and empathy interaction effects.' },
-      { title: 'Theoretically important interaction finding', text: 'Challenge to view of oxytocin as universally pro-social. Showed empathy moderates oxytocin\'s effect: opposite effects for high vs low empathy individuals. Supports Social Salience Hypothesis, advancing psychological understanding.' },
+      { title: 'Double-blind design', text: 'Neither participant nor experimenter knew condition, eliminating placebo & experimenter bias.' },
+      { title: 'Demonstrates interaction effect', text: 'Empathy moderates oxytocin\'s effect advances understanding of social bonding biology.' },
+      { title: 'Two complementary experiments', text: 'Exp 1 (animation) and Exp 2 (room choice) measure same construct using different methods.' },
     ],
     weaknesses: [
-      { title: 'Low ecological validity of computerised tasks', text: 'Experiment 1 used 2D stick figure animation on screen. Experiment 2 used room photographs. Neither reflects real-world interpersonal interactions with full sensory cues (facial expressions, body language, tone of voice, smell). Results may not generalise to naturalistic social situations.' },
-      { title: 'All-male sample limits generalisability', text: 'Only male undergraduates aged 19–32 from single Israeli university. Research shows males and females respond differently to oxytocin. Findings cannot be generalised to female populations or different age groups.', data: 'Sample: male undergraduates only; n unclear; age 19–32' },
-      { title: 'Deception about social interaction purpose', text: 'In Experiment 2, participants were deceived: told they would discuss personal topics with another participant, but meeting did not occur next session. This may have caused anxiety or psychological distress upon learning the deception. Ethical concern not fully mitigated by debriefing.' },
-      { title: 'Small scale, single-session hormone effects unclear', text: 'Single intranasal dose effects measured within hours. Unknown whether repeated oxytocin administration or real-world oxytocin release produces sustained effects on interpersonal distance.' },
+      { title: 'Low ecological validity', text: 'Computer screen ≠ real distance. Real interpersonal distance involves dynamic, multimodal cues.', data: 'High emp: 23.29% oxyt vs 26.11% plac; Low emp: 30.20% oxyt vs 26.98% plac' },
+      { title: 'All-male sample limits generalisability', text: 'Only male undergraduates. Research shows males and females respond differently to oxytocin.' },
+      { title: 'Deception in Exp 2', text: 'Participants told they\'d discuss personal topics with another participant, but meeting did not occur. May cause anxiety.' },
     ]
   },
   {
     id: 'piliavin', approach: 'soc', label: 'Social',
     name: 'Piliavin et al. (1969)', short: 'Subway Samaritans',
     cards: [
-      { q: 'What were the four factors Piliavin et al. investigated?', a: '1) Type of victim (ill vs drunk). 2) Race of victim (black vs white). 3) Modelled help by confederate. 4) Group size (number of bystanders).' },
-      { q: 'Describe the sample and setting.', a: 'Approx 4,450 unwitting New York subway passengers. 45% black, 55% white. Field experiment on 8th Avenue train between stations. Weekdays 11am–3pm, April 15–June 26, 1968. Mean carriage = 43 people; mean "critical area" (collapse location) = 8.5 people. Opportunity sample; no informed consent.' },
-      { q: 'Describe the victim confederates.', a: 'Four teams of students; victims aged 26–35 dressed identically in old trousers, jacket, no tie. One victim black; three white. 38 trials drunk condition; 65 trials ill condition. Ill victim carried black cane. Drunk victim carried liquor bottle in brown bag, smelt of alcohol. Each student played both roles.' },
-      { q: 'Describe the model confederates.', a: 'All models white males aged 24–29. Positioned differently & helped at different times. Four conditions: (1) Critical area-early: where collapse occurred, helped 70 sec. (2) Critical area-late: where collapse occurred, helped 150 sec. (3) Adjacent area-early: next to collapse area, helped 70 sec. (4) Adjacent area-late: next to collapse area, helped 150 sec. No-model condition also tested. Order randomised. Models helped victim to sitting, stayed until train stopped.' },
-      { q: 'Describe the procedure and observations.', a: 'Four-person team boarded separate doors. Two female observers sat separately; two males (victim & model) stood in critical area. Seventy seconds into 7.5-min express, victim collapsed on floor, lay on back looking at ceiling. If no help by next station, model helped. Team re-boarded same route opposite direction, 6–8 trials/day. Female observers recorded: passenger numbers & location; race/sex of each passenger; who assisted victim, their race/sex/location; time to assistance; passenger comments.' },
-      { q: 'Key results: victim type and helping rates.', a: 'Ill victim helped in 62/65 trials (~95%). Drunk victim helped in 19/38 trials (~50%). When no model: ill victim helped 100%. Victim type had massive effect on helping.' },
-      { q: 'Key results: race of victim effects.', a: 'No race effect for ill victim—both received high help. For drunk victim: white drunk helped 100% (by white helpers); black drunk 73% (more by black helpers than white). Race prejudice emerged only for ambiguous (drunk) victim, not clear emergency (ill).' },
-      { q: 'Key findings: group size effect.', a: 'Unlike Latané & Darley bystander effect, larger groups did NOT reduce helping. Group size had no diffusion of responsibility—large groups still helped. Possibly because victim in full continuous view (not ambiguous); direct observation increased personal cost of inaction.' },
+      { q: 'What were the four factors Piliavin et al. investigated?', a: '<ol><li>Type of victim (ill vs drunk)</li><li>Race of victim (black vs white)</li><li>Modelled help by confederate</li><li>Group size (number of bystanders)</li></ol>' },
+      { q: 'Describe the sample and setting.', a: '<p><strong>Sample:</strong></p><ul><li>Approx 4,450 unwitting New York subway passengers</li><li>45% black, 55% white</li><li>Opportunity sample; no informed consent</li></ul><p><strong>Setting:</strong></p><ul><li>Field experiment on 8th Avenue train</li><li>Between stations</li><li>Weekdays 11am-3pm</li><li>April 15-June 26, 1968</li></ul><p><strong>Carriage details:</strong></p><ul><li>Mean carriage = 43 people</li><li>Mean "critical area" (collapse location) = 8.5 people</li></ul>' },
+      { q: 'Describe the victim confederates.', a: '<ul><li>Four teams of students</li><li>Victims aged 26-35</li><li>Dressed identically: old trousers, jacket, no tie</li><li>One victim black; three white</li></ul><p><strong>Trials:</strong></p><ul><li>38 trials drunk condition</li><li>65 trials ill condition</li></ul><p><strong>Conditions:</strong></p><ul><li><strong>Ill victim:</strong> carried black cane</li><li><strong>Drunk victim:</strong> carried liquor bottle in brown bag, smelt of alcohol</li><li>Each student played both roles</li></ul>' },
+      { q: 'Describe the model confederates.', a: '<p><strong>Model details:</strong></p><ul><li>All white males aged 24-29</li><li>Positioned differently & helped at different times</li></ul><p><strong>Four conditions:</strong></p><ol><li><strong>Critical area-early:</strong> where collapse occurred, helped after 70 sec</li><li><strong>Critical area-late:</strong> where collapse occurred, helped after 150 sec</li><li><strong>Adjacent area-early:</strong> next to collapse area, helped after 70 sec</li><li><strong>Adjacent area-late:</strong> next to collapse area, helped after 150 sec</li></ol><ul><li>No-model condition also tested</li><li>Order randomised</li><li>Models helped victim to sitting, stayed until train stopped</li></ul>' },
+      { q: 'Describe the procedure and observations.', a: '<p><strong>Team setup:</strong></p><ul><li>Four-person team boarded separate doors</li><li>Two female observers sat separately</li><li>Two males (victim & model) stood in critical area</li></ul><p><strong>The collapse:</strong></p><ul><li>Seventy seconds into 7.5-min express, victim collapsed on floor</li><li>Lay on back looking at ceiling</li><li>If no help by next station, model helped</li><li>Team re-boarded same route opposite direction, 6-8 trials/day</li></ul><p><strong>Observers recorded:</strong></p><ul><li>Passenger numbers & location</li><li>Race/sex of each passenger</li><li>Who assisted victim, their race/sex/location</li><li>Time to assistance</li><li>Passenger comments</li></ul>' },
+      { q: 'Key results: victim type and helping rates.', a: '<ul><li><strong>Ill victim:</strong> helped in 62/65 trials (~95%)</li><li><strong>Drunk victim:</strong> helped in 19/38 trials (~50%)</li><li>When no model: ill victim helped 100%</li><li>Victim type had massive effect on helping behaviour</li><li>People help "deserving" victims much more</li></ul>' },
+      { q: 'Key results: race of victim effects.', a: '<ul><li><strong>Ill victim:</strong> No race effect—both received high help</li><li><strong>Drunk victim:</strong><ul><li>White drunk helped 100% (mostly by white helpers)</li><li>Black drunk helped 73%</li><li>More by black helpers than white helpers</li></ul></li><li>Race prejudice emerged ONLY for ambiguous (drunk) victim</li><li>Not for clear emergency (ill)</li><li>Suggests prejudice activated when situation is ambiguous</li></ul>' },
+      { q: 'Key findings: group size effect.', a: '<ul><li>Unlike Latané & Darley bystander effect:<ul><li>Larger groups did NOT reduce helping</li><li>Group size had no diffusion of responsibility</li></ul></li><li>Large groups still helped</li><li><strong>Possible reasons:</strong><ul><li>Victim in full continuous view (not ambiguous emergency)</li><li>Direct observation increased personal cost of inaction</li><li>Could not deny seeing the emergency</li><li>Cannot easily diffuse responsibility when emergency obvious</li></ul></li></ul>' },
     ],
     method: 'Field experiment; covert observation (2 observers per trial); 103 trials total',
     sample: 'Real New York subway passengers (~4,450 unwitting Ps); 45% black, 55% white; varied demographics; no informed consent',
     design: 'Independent measures (each trial = new passenger group). Multiple IVs: victim type (ill/drunk), race (B/W), model proximity (critical/adjacent), model timing (70/150 sec), no-model control.',
     ethics: 'Participants unaware/unconsenting (covert deception); witnessed distressing collapse; no debrief. However: public setting; brief exposure; minimal lasting harm.',
-    validity: 'Extremely high ecological (real emergency, passengers, subway); lower internal validity (field confounds: time, carriage composition, observer awareness)',
+    validity: 'Extremely high ecological (real emergency, passengers, subway); lower internal validity (field confounds: time, carriage composition)',
     issues: {
-      nature_nurture: 'Supports situational: type & severity of situation determined helping, not individual predisposition. Both nature and nurture interact.',
-      ind_sit: 'Strongly situational: same individuals would act differently in different situations. Model proximity affected helping. Race effect for drunk victim shows individual bias × situation interaction.',
-      applications: 'Understanding helping behaviour informs public space design & emergency response protocols. Type & severity affect bystander response.',
-      ethics: 'No consent (covert); witnessed distressing event; no debrief. Research in public spaces generally considered lower-risk; caused no lasting harm.',
+      nature_nurture: '<ul><li><strong>Supports SITUATIONAL (Nurture)</strong></li><li>Type & severity of situation determined helping, not individual predisposition</li><li>Same individuals would help ill but not drunk victim</li><li>Shows behaviour shaped by social context</li><li>However, both nature and nurture interact:<ul><li>Hardwired to help others (evolutionary)</li><li>Cultural norms about who deserves help</li><li>Race-based helping shows learned prejudice</li></ul></li><li>Demonstrates social learning effects on prosocial behaviour</li></ul>',
+      ind_sit: '<ul><li><strong>STRONGLY situational</strong></li><li>Same individuals act differently in different situations</li><li>Model proximity affected helping behaviour</li><li>Type of victim (ill vs drunk) had major effect</li><li><strong>However, individual-situational interaction:</strong><ul><li>Race effect for drunk victim shows individual bias × situation</li><li>Personal characteristics affect responses to ambiguous situations</li><li>Empathy levels likely vary between passengers</li></ul></li><li>Shows social context overrides typical bystander effects when situation is clear</li></ul>',
+      applications: '<ul><li><strong>Public space design:</strong><ul><li>Visible emergencies more likely to receive help</li><li>Open layouts may encourage helping</li></ul></li><li><strong>Emergency response protocols:</strong><ul><li>Type & severity affect bystander response</li><li>Public training in CPR and first aid</li></ul></li><li><strong>Public health campaigns:</strong><ul><li>Reducing stigma against substance abuse</li><li>Encouraging help for "non-deserving" cases</li></ul></li><li><strong>Anti-discrimination:</strong><ul><li>Awareness of ambiguous situations triggering bias</li><li>Training to recognise own biases</li></ul></li><li><strong>Bystander intervention training:</strong><ul><li>School and workplace programmes</li><li>Emergency response education</li></ul></li></ul>',
+      ethics: '<p><strong>MAJOR ETHICAL CONCERNS:</strong></p><ul><li><strong>No consent:</strong><ul><li>Unwitting participants (covert deception)</li><li>Witnessed distressing collapse</li><li>No informed consent obtained</li></ul></li><li><strong>No debrief:</strong><ul><li>Could not return to thousands of participants</li><li>Some may still believe they witnessed real emergency</li></ul></li><li><strong>Distress caused:</strong><ul><li>Potential psychological harm from witnessing apparent emergency</li><li>Some passengers may have felt guilty for not helping</li><li>Race findings could be misinterpreted</li></ul></li></ul><p><strong>Mitigating factors:</strong></p><ul><li>Public setting (lower expectation of privacy)</li><li>Brief exposure</li><li>Minimal lasting harm</li><li>Important social knowledge gained</li><li>Real-world insights into helping behaviour</li></ul>',
     },
     strengths: [
-      { title: 'Extremely high ecological validity', text: 'Real subway train, real passengers, genuine emergency belief. As close to natural behaviour as possible in social psychology.' },
-      { title: 'Large number of trials', text: 'With 103 trials across many carriage configurations, high statistical reliability. Avoids one-off findings.', data: '103 trials; ill helped 95%' },
+      { title: 'Extremely high ecological validity', text: 'Real subway train, real passengers, genuine emergency belief. Natural behaviour.' },
+      { title: 'Large number of trials', text: '103 trials across many configurations. High statistical reliability.', data: '103 trials; ill helped 95%' },
     ],
     weaknesses: [
-      { title: 'Ethical concerns: no consent/debrief', text: 'Unwitting participants exposed to distressing situation; no consent or debriefing. Race findings could be misinterpreted.' },
-      { title: 'Confounding variables', text: 'In field, time of day, carriage density, demographics, observer awareness hard to control. May have influenced results.' },
+      { title: 'Ethical concerns: no consent/debrief', text: 'Unwitting participants exposed to distressing situation; no consent or debriefing.' },
+      { title: 'Confounding variables', text: 'Field: time of day, carriage density, demographics hard to control. May have influenced results.' },
     ]
   },
 ];
@@ -816,6 +955,8 @@ let allCards = [];
 let filteredCards = [];
 let currentCardIdx = 0;
 let isFlipped = false;
+let allAssumptions = [];
+let filteredAssumptions = [];
 
 function buildCardDeck() {
   allCards = [];
@@ -829,6 +970,13 @@ function buildCardDeck() {
   document.getElementById('fc-count').textContent = filteredCards.length + ' cards';
 }
 
+function buildAssumptionsDeck() {
+  allAssumptions = APPROACHES.map(approach => ({ ...approach, id: approach.key }));
+  filteredAssumptions = [...allAssumptions];
+  document.getElementById('assumption-count').textContent = filteredAssumptions.length + ' approaches';
+  buildAssumptionsGrid();
+}
+
 function updateCard() {
   if (!filteredCards.length) return;
   const c = filteredCards[currentCardIdx];
@@ -838,7 +986,8 @@ function updateCard() {
   document.getElementById('fc-approach').textContent = c.label + ' Approach';
   document.getElementById('fc-study').textContent = c.name;
   document.getElementById('fc-question').textContent = c.q;
-  document.getElementById('fc-answer').textContent = c.a;
+  // CRITICAL FIX: Use innerHTML to render HTML lists, not textContent
+  document.getElementById('fc-answer').innerHTML = c.a;
   document.getElementById('fc-progress').textContent = (currentCardIdx + 1) + ' / ' + filteredCards.length;
   if (isFlipped) {
     document.getElementById('flashcard').classList.remove('flipped');
@@ -871,7 +1020,7 @@ function shuffleCards() {
 }
 
 function filterCards(approach, btn) {
-  document.querySelectorAll('.fc-filter').forEach(b => b.className = 'fc-filter');
+  document.querySelectorAll('#flashcards .fc-filter').forEach(b => b.className = 'fc-filter');
   if (approach === 'all') {
     filteredCards = [...allCards];
     btn.classList.add('active-all');
@@ -882,6 +1031,40 @@ function filterCards(approach, btn) {
   currentCardIdx = 0;
   document.getElementById('fc-count').textContent = filteredCards.length + ' cards';
   updateCard();
+}
+
+function filterAssumptions(approach, btn) {
+  document.querySelectorAll('#assumptions .fc-filter').forEach(b => b.className = 'fc-filter');
+  if (approach === 'all') {
+    filteredAssumptions = [...allAssumptions];
+    btn.classList.add('active-all-assumptions');
+  } else {
+    filteredAssumptions = allAssumptions.filter(a => a.key === approach);
+    btn.classList.add('active-' + approach + '-assumptions');
+  }
+  document.getElementById('assumption-count').textContent = filteredAssumptions.length + ' approach(es)';
+  buildAssumptionsGrid();
+}
+
+function buildAssumptionsGrid() {
+  const grid = document.getElementById('assumptions-grid');
+  let html = '';
+  filteredAssumptions.forEach(approach => {
+    html += `<div class="assumption-card ${approach.key}">
+      <div class="assumption-header">
+        <h3>${approach.label}</h3>
+        <p>Key Assumptions & Beliefs</p>
+      </div>
+      <div class="assumption-body">`;
+    approach.assumptions.forEach((assumption, idx) => {
+      html += `<div class="assumption-item">
+        <div class="assumption-title">${idx + 1}. ${assumption.title}</div>
+        <div class="assumption-text">${assumption.text}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  grid.innerHTML = html;
 }
 
 const CMP_FIELDS = {
@@ -913,7 +1096,7 @@ const ISSUE_ICONS = {
   nature_nurture: { icon: '🧬', title: 'Nature vs Nurture' },
   ind_sit: { icon: '👤', title: 'Individual vs Situational' },
   applications: { icon: '🌍', title: 'Applications to Daily Life' },
-  ethics: { icon: '⚖️', title: 'Ethical Issues & Guidelines' },
+  ethics: { icon: '⚖️', title: 'Ethical Issues' },
 };
 
 function buildIssuesGrid() {
@@ -959,14 +1142,16 @@ function buildEvalGrid() {
   grid.innerHTML = html;
 }
 
-function showTab(id) {
+function showTab(id, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  event.target.classList.add('active');
+  if (btn) btn.classList.add('active');
+  else if (event && event.target) event.target.classList.add('active');
 }
 
 buildCardDeck();
+buildAssumptionsDeck();
 buildCompareTable('method');
 buildIssuesGrid();
 buildEvalGrid();
